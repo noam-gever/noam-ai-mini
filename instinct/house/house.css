@@ -1,0 +1,40 @@
+/* הבית. עיצוב התוויות והכפתורים דרך משתנים על הרכיב העוטף (למשל #bayit{--hs-label-bg:#fff}):
+   --hs-label-bg --hs-label-fg --hs-label-bg-on --hs-label-fg-on --hs-label-radius --hs-label-pad --hs-label-font --hs-label-shadow --hs-label-shadow-on
+   --hs-halo (צבע ההילה, שלושה מספרים: 255,200,96) --hs-dim (0 עד 1, כמה מתעמעם) --hs-dim-color --hs-focus --hs-sign-fg --hs-sign-font */
+.hs{position:relative;width:100%;height:100%;overflow:visible;direction:ltr;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.hs-st{position:absolute;left:0;top:0;transform-origin:0 0}
+.hs-body{position:absolute;inset:0;transform-origin:50% 88%}
+.hs-cv{position:absolute;display:block;max-width:none;pointer-events:none}
+.hs-still{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .25s}
+.hs.still .hs-still{opacity:1}.hs.still .hs-cv{opacity:.001}
+.hs-life{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.hs-sg{position:absolute;left:0;top:0;transform-origin:0 0;padding:0;margin:0;border:0;background:none;display:grid;place-items:center;font-family:var(--hs-sign-font,Rubik,"Rubik Variable","Arial Hebrew",Arial,sans-serif);font-weight:800;white-space:nowrap;direction:rtl;line-height:1;overflow:hidden;cursor:pointer;color:transparent;border-radius:14px;touch-action:manipulation}
+.hs-sg span{opacity:0;font-size:100px}
+.hs-sg:focus{outline:0}.hs-sg:focus-visible{outline:14px solid var(--hs-focus,#eaa21c);outline-offset:4px}
+.hs-cat{position:absolute;padding:0;margin:0;border:0;background:none;cursor:pointer;border-radius:12px;touch-action:manipulation}.hs-cat:focus{outline:0}
+.hs-cat[hidden]{display:none}
+.hs-hot{position:absolute;inset:0;z-index:8;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;pointer-events:none}
+.hs.menu .hs-hot{opacity:1;visibility:visible;transition:opacity .3s .25s}
+.hs-b{position:absolute;padding:0;margin:0;border:0;background:none;cursor:pointer;pointer-events:none;border-radius:18px;touch-action:manipulation;font:var(--hs-label-font,600 16px/1 Rubik,"Rubik Variable","Arial Hebrew",Arial,sans-serif);color:var(--hs-label-fg,#0b4650)}
+.hs.menu .hs-b{pointer-events:auto}
+.hs .hs-hot .hs-b:before,.hs .hs-hot .hs-b:after{display:none!important}
+/* תוויות: כרטיסון שנהב וזהב שמרחף, עם זנב אל החפץ. משתנים: --hs-tag-bg --hs-tag-bg-on --hs-tag-fg --hs-tag-tail --hs-tag-font */
+.hs-tags{position:absolute;inset:0;z-index:9;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s}
+.hs.menu .hs-tags{opacity:1;visibility:visible;transition:opacity .35s .1s}
+.hs-tag{position:absolute;left:0;top:0;width:0;height:0;direction:rtl;font:700 var(--fs,15px)/1.1 var(--hs-tag-font,Rubik,"Rubik Variable","Arial Hebrew",Arial,sans-serif);color:var(--hs-tag-fg,#3d2a10)}
+.hs-tag.on,.hs-tag.lit{z-index:3}
+.hs-fl{position:absolute;left:0;top:0;animation:hs-fl 4s ease-in-out infinite}
+@keyframes hs-fl{0%,100%{transform:translateY(-1.8px)}50%{transform:translateY(1.8px)}}
+.hs-pop{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .32s cubic-bezier(.2,.9,.3,1.5)}
+.hs-tag.on .hs-pop,.hs-tag.lit .hs-pop{transform:scale(1.09)}
+.hs-card{position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:max-content;white-space:nowrap;padding:.5em .78em .52em;border-radius:.72em;background:var(--hs-tag-bg,linear-gradient(168deg,#fffdf6 8%,#fbf0d8 52%,#f3dca6));box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(203,160,82,.55),0 .5em 1em -.35em rgba(86,56,12,.42),0 1px 2px rgba(86,56,12,.22);cursor:pointer;transition:box-shadow .25s}
+.hs-card:before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--hs-tag-bg-on,linear-gradient(168deg,#fff6d2,#ffd977 55%,#f5b83c));box-shadow:inset 0 1px 0 #fffbe8,inset 0 0 0 1.5px #d99a25,0 0 1.3em .15em rgba(255,190,70,.75);opacity:0;transition:opacity .22s;z-index:-1}
+.hs-card{z-index:0}
+.hs-tag.on .hs-card:before,.hs-tag.lit .hs-card:before{opacity:1}
+.hs-tail{position:absolute;left:0;top:0;width:.95em;transform-origin:0 0;background:var(--hs-tag-tail,linear-gradient(#ecd094,#d9ae5c));clip-path:polygon(0 0,100% 0,58% 100%,42% 100%)}
+.hs-tag.on .hs-tail,.hs-tag.lit .hs-tail{background:#eeb13a}
+.hs.menu .hs-card{pointer-events:auto}
+.hs-tags.solo .hs-tag{opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.hs-tags.solo .hs-tag.on,.hs-tags.solo .hs-tag.lit{opacity:1;visibility:visible;transition:opacity .2s}
+.hs-b:focus{outline:0}.hs-b:focus-visible{outline:3px solid var(--hs-focus,#eaa21c);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.hs *,.hs{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}

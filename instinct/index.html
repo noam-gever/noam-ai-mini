@@ -4,30 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>עוזר אישי שנכנס לכם לכיס · מיני קורס אינסטינקט | נעם AI</title>
-<meta name="description" content="כל הסידורים הקטנים של העסק והבית יוצאים לכם מהראש. מיני קורס בעברית על אינסטינקט, עוזר אישי שנכנס לכם לכיס, בתוך הוואטסאפ. לצופי הסטטוס 147 ₪ במקום 197 ₪, גישה לכל החיים.">
+<meta name="description" content="כל הסידורים הקטנים של העסק והבית יוצאים לכם מהראש. מיני קורס בעברית על אינסטינקט, עוזר אישי שנכנס לכם לכיס, בתוך הוואטסאפ. ועם בית הרעיונות: רעיונות מוכנים לפי המקצוע שלכם.">
 <meta name="theme-color" content="#fbfaf4">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:title" content="עוזר אישי שנכנס לכם לכיס · נעם AI">
-<meta property="og:description" content="הסידורים הקטנים של העסק והבית יוצאים לכם מהראש. מיני קורס אינסטינקט בעברית. לצופי הסטטוס 147 ₪ במקום 197 ₪.">
+<meta property="og:description" content="הסידורים הקטנים של העסק והבית יוצאים לכם מהראש. מיני קורס אינסטינקט בעברית, עם רעיונות מוכנים לפי המקצוע שלכם.">
 <meta property="og:image" content="https://noam-gever.github.io/noam-ai-mini/instinct/assets/og.jpg">
 <meta property="og:url" content="https://noam-gever.github.io/noam-ai-mini/instinct/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313343b'/%3E%3Cg transform='translate(14,50) scale(0.034,-0.034)'%3E%3Cpath fill='%231fb8cd' d='M0 530 l0 -520 150 0 150 0 0 210 c0 116 2 210 5 210 3 0 147 -94 320 -210 173 -115 319 -210 325 -210 7 0 9 169 8 512 l-3 513 -152 3 -153 3 -2 -216 -3 -215 -318 220 c-175 121 -320 220 -322 220 -3 0 -5 -234 -5 -520z'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<!-- Playpen only for a few handwritten lines: subset to Hebrew letters/digits (~240KB -> ~15KB) -->
-<link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Hebrew:wght@500;700&display=swap&text=%D7%90%D7%91%D7%92%D7%93%D7%94%D7%95%D7%96%D7%97%D7%98%D7%99%D7%9B%D7%9A%D7%9C%D7%9E%D7%9D%D7%A0%D7%9F%D7%A1%D7%A2%D7%A4%D7%A3%D7%A6%D7%A5%D7%A7%D7%A8%D7%A9%D7%AA0123456789%20%21%3F.%2C%3A%3B%27%22%28%29-%E2%80%93%D7%B4%D7%B3%E2%82%AA%25" rel="stylesheet">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+/* ============================================================
+   המחיר: משנים רק כאן, וכל הדף מתעדכן לבד.
+   regular      = המחיר הרגיל
+   launch       = מחיר ההשקה
+   launchEndsAt = הרגע שבו ההשקה נגמרת, אותו רגע לכולם. ריק = אין השקה, מוצג רק המחיר הרגיל.
+                  דוגמה: '2027-01-06T21:00:00+02:00'   (בחורף +02:00, בקיץ +03:00)
+   המחיר בעמוד התשלום לא מתחלף לבד. צריך לשנות אותו שם באותו רגע.
+   לראות את מצב ההשקה בלי לקבוע תאריך: להוסיף לכתובת הדף ?preview=launch
+   ============================================================ */
+window.PRICE={regular:147, launch:87, launchEndsAt:''};
+document.documentElement.classList.add('js');
+(function(P,root){
+  P.demo=/[?&]preview=launch(&|$)/.test(location.search);
+  P.end=P.demo?Date.now()+48*36e5:Date.parse(P.launchEndsAt||'');          /* תאריך לא תקין נחשב ריק */
+  P.on=function(){return P.end>Date.now()};
+  P.paint=function(){
+    var on=P.on();root.classList.toggle('launch',on);
+    [].forEach.call(document.querySelectorAll('[data-price]'),function(e){e.textContent=e.getAttribute('data-price')==='regular'||!on?P.regular:P.launch});
+  };
+  root.classList.toggle('launch',P.on());
+})(window.PRICE,document.documentElement);
+</script>
 <style>
+html:not(.launch) .if-launch{display:none!important}
+html.launch .if-regular{display:none!important}
+@font-face{font-family:Heebo;src:url(assets/heebo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Playpen Sans Hebrew";src:url(assets/playpen.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:Rubik;src:url(assets/rubik.woff2) format("woff2");font-weight:300 900;font-display:swap}
 :root{
   --space:#13343b; --navy:#114f56; --primary:#1fb8cd; --primary-light:#92dce2;
   --primary-50:#edf9fb; --primary-100:#def7f9; --mint-100:#e6f6f8;
   --paper:#fbfaf4; --white:#fff; --ink:#13343b; --ink-60:#2e565e; --ink-30:#7a9fa3;
-  --warm:#f5a25d; --warm-50:#fff3e8; --wa:#25d366; --wa-bubble:#dcf8c6; --tick:#53bdeb;
+  --warm:#7fd3dc; --warm-50:#e9f7f8; --wa:#25d366; --wa-bubble:#dcf8c6; --tick:#53bdeb;
   --btn-ink:#0c2a30;
-  --r:20px; --maxw:1100px;
+  --r:30px; --maxw:1100px;
   --shadow-soft:0 1px 2px rgba(19,52,59,.05),0 8px 24px -8px rgba(19,52,59,.12);
   --shadow-lift:0 2px 4px rgba(19,52,59,.06),0 22px 44px -16px rgba(19,52,59,.24);
   --ease:cubic-bezier(.22,1,.36,1);
@@ -47,7 +69,7 @@ h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
 section{position:relative;overflow-x:clip}
 html,body{overflow-x:clip}
 .sec{padding-block:84px}
-.mono{font-family:"Space Mono",ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;direction:ltr;unicode-bidi:isolate}
+.mono{font-family:"Heebo",sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;direction:ltr;unicode-bidi:isolate}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--navy);margin-bottom:18px}
 .eyebrow::before{content:"";width:22px;height:2px;background:currentColor;opacity:.5;border-radius:2px}
 .h2{font-size:clamp(32px,6.6vw,54px);font-weight:900}
@@ -57,7 +79,7 @@ html,body{overflow-x:clip}
 .num-row{display:inline-flex;align-items:baseline;gap:.18em;direction:rtl}
 
 /* ---------- buttons ---------- */
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:16px 30px;border-radius:14px;background:var(--primary);color:var(--btn-ink);font:800 19px/1.25 "Heebo",sans-serif;text-decoration:none;text-align:center;box-shadow:0 10px 30px -8px rgba(31,184,205,.6),0 0 0 1px rgba(12,42,48,.06) inset;overflow:hidden;isolation:isolate;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:16px 32px;border-radius:999px;background:var(--primary);color:var(--btn-ink);font:800 19px/1.25 "Heebo",sans-serif;text-decoration:none;text-align:center;box-shadow:0 10px 30px -8px rgba(31,184,205,.6),0 0 0 1px rgba(12,42,48,.06) inset;overflow:hidden;isolation:isolate;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
 .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(120%);z-index:-1;transition:transform .7s var(--ease)}
 .btn .bp{display:inline-flex;align-items:baseline;gap:4px;padding-inline-start:12px;border-inline-start:1.5px solid rgba(12,42,48,.25)}
 @media (hover:hover) and (pointer:fine){
@@ -82,26 +104,26 @@ html,body{overflow-x:clip}
 
 /* ---------- HERO ---------- */
 .hero{padding:104px 0 72px;overflow:hidden;background:
-  radial-gradient(900px 520px at 12% 8%,rgba(245,162,93,.20),transparent 62%),
+  radial-gradient(900px 520px at 12% 8%,rgba(146,220,226,.34),transparent 62%),
   radial-gradient(700px 500px at 95% 30%,rgba(31,184,205,.12),transparent 60%),
-  linear-gradient(180deg,#fdf6ee 0%,var(--paper) 70%)}
+  linear-gradient(180deg,#f1f9f8 0%,var(--paper) 70%)}
 .hero-grid{display:grid;gap:52px;align-items:center}
 .hero-grid>*{min-width:0}
 .h1{font-weight:900;line-height:1.04;letter-spacing:-.035em;color:var(--space);font-size:clamp(32px,10.3vw,72px)}
 .h1 .l1,.h1 .l1b,.h1 .l2{display:block;white-space:nowrap}
-.h1 .l1b{color:#d2702a}
+.h1 .l1b{color:#0e8496}
 .h1 .l2{color:var(--navy)}
 .kicker{position:relative;z-index:0;display:inline-block;margin:0 0 14px;font-size:clamp(20px,4.8vw,26px);font-weight:800;line-height:1.3;color:var(--navy);letter-spacing:-.01em}
 .wa-word{position:relative;white-space:nowrap}
 .wa-word::after{content:"";position:absolute;inset-inline:-2px;bottom:.1em;height:.34em;background:var(--wa);opacity:.32;border-radius:4px;z-index:-1;transform-origin:right;animation:swipe 1s .5s var(--ease) both}
 @keyframes swipe{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.kicker .sun-dot{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:radial-gradient(circle at 40% 40%,#ffd28a,var(--warm));box-shadow:0 0 0 .14em rgba(245,162,93,.22),0 0 24px rgba(245,162,93,.6);vertical-align:.04em;margin-inline-end:.4em}
-.hero-line{margin:24px 0 30px;font-size:clamp(19px,2.3vw,22px);line-height:1.7;color:var(--ink-60);max-width:31em}
+.kicker .sun-dot{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:radial-gradient(circle at 40% 40%,#8fe3ea,var(--primary));box-shadow:0 0 0 .14em rgba(31,184,205,.18),0 0 24px rgba(31,184,205,.5);vertical-align:.04em;margin-inline-end:.4em}
+.hero-line{margin:24px 0 30px;font-size:clamp(19px,2.3vw,22px);line-height:1.7;color:var(--ink-60);max-width:31em;text-wrap:pretty}
 .hero-line strong{color:var(--space);font-weight:800}
 
 /* phone */
 .phone-stage{position:relative;display:flex;justify-content:center}
-.sunrise{position:absolute;width:min(520px,120%);aspect-ratio:1;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-38%);background:radial-gradient(circle,rgba(255,210,138,.85) 0%,rgba(245,162,93,.35) 38%,rgba(245,162,93,0) 68%);filter:blur(4px);z-index:0;animation:rise 2.4s .2s var(--ease) both}
+.sunrise{position:absolute;width:min(520px,120%);aspect-ratio:1;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-38%);background:radial-gradient(circle,rgba(190,238,242,.95) 0%,rgba(146,220,226,.45) 40%,rgba(146,220,226,0) 68%);filter:blur(4px);z-index:0;animation:rise 2.4s .2s var(--ease) both}
 @keyframes rise{from{transform:translate(-50%,-8%);opacity:0}to{transform:translate(-50%,-38%);opacity:1}}
 .phone{position:relative;z-index:1;width:min(318px,86vw);aspect-ratio:318/650;border-radius:50px;padding:11px;background:linear-gradient(145deg,#2a3b40,#0e1a1e 40%,#1b2a2f);box-shadow:0 0 0 1.5px #3d5258 inset,0 50px 80px -30px rgba(19,52,59,.55),0 30px 40px -30px rgba(19,52,59,.4)}
 .phone::before{content:"";position:absolute;inset-inline-end:-3px;top:150px;width:3px;height:64px;border-radius:2px;background:#22343a}
@@ -115,7 +137,7 @@ html,body{overflow-x:clip}
 .ava{width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid #e6e1da;display:grid;place-items:center;overflow:hidden;flex:none}
 .ava img{height:30px;width:auto;margin-top:4px}
 .who{flex:1;min-width:0;line-height:1.15}
-.who b{display:block;font-size:15.5px;font-weight:700;color:#111;direction:ltr;text-align:right}
+.who b{display:block;font-size:15.5px;font-weight:700;color:#111;text-align:right}
 .who small{display:block;font-size:11.5px;color:#667781;text-align:right;transition:color .2s}
 .who small.typing{color:#1f8f5f}
 .wa-head .acts{display:flex;gap:16px;color:#1f8f5f}
@@ -187,7 +209,7 @@ html,body{overflow-x:clip}
 .stop{position:relative;display:grid;gap:6px 28px;padding-block:22px 38px}
 .stop .dot{position:absolute;inset-inline-start:-42px;top:42px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid color-mix(in srgb,var(--fg) 45%,transparent);transition:background .4s,border-color .4s,transform .4s var(--ease)}
 .stop.passed .dot{background:var(--tc);border-color:var(--tc);transform:scale(1.15)}
-.time{font-family:"Space Mono",monospace;font-weight:700;font-size:clamp(46px,12vw,84px);line-height:1;letter-spacing:-.04em;color:var(--tc);direction:ltr;text-align:right;unicode-bidi:isolate}
+.time{font-family:"Heebo",sans-serif;font-weight:700;font-size:clamp(46px,12vw,84px);line-height:1;letter-spacing:-.04em;color:var(--tc);direction:ltr;text-align:right;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .time small{font-size:.32em;letter-spacing:.12em;opacity:.7;margin-inline-start:.35em;vertical-align:.9em}
 .stop p{font-size:clamp(19px,2.3vw,22px);line-height:1.6;color:var(--fg);margin:6px 0 16px;max-width:28em;font-weight:500}
 .mini{display:inline-block;max-width:290px;font-size:14px;line-height:1.45;padding:7px 10px 18px;border-radius:10px;position:relative;box-shadow:0 1px 1px rgba(11,20,26,.12),0 10px 24px -14px rgba(19,52,59,.35);color:#111b21}
@@ -218,7 +240,6 @@ html,body{overflow-x:clip}
 .dark{background:var(--space);color:#fff;overflow:hidden}
 .dark .lead,.dark p{color:rgba(255,255,255,.82)}
 .dark .eyebrow{color:var(--primary-light)}
-.gridbg::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(31,184,205,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(31,184,205,.07) 1px,transparent 1px);background-size:60px 60px;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
 .glow{position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(ellipse,rgba(31,184,205,.24),transparent 65%);pointer-events:none}
 
 /* ---------- VS ---------- */
@@ -232,7 +253,7 @@ html,body{overflow-x:clip}
 .vs-text strong{color:#fff}
 .duel{display:grid;gap:18px;position:relative;margin-top:16px}
 @media (min-width:760px){.duel{margin-top:0}}
-.pane{border-radius:24px;overflow:hidden;display:flex;flex-direction:column;min-height:330px}
+.pane{border-radius:32px;overflow:hidden;display:flex;flex-direction:column;min-height:330px}
 .pane-h{display:flex;align-items:center;gap:10px;padding:14px 18px;font-weight:800;font-size:16px}
 .pane-h .pi{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}
 .pane-b{flex:1;padding:18px;display:flex;flex-direction:column;gap:12px;position:relative}
@@ -254,7 +275,7 @@ html,body{overflow-x:clip}
 .gpt-ans{color:rgba(255,255,255,.86);font-size:16px;line-height:1.75;max-height:230px;overflow:hidden;position:relative}
 .gpt-ans ol{margin:6px 0 0;padding-inline-start:22px}
 .gpt-ans li{margin-bottom:2px}
-.gpt-ans li::marker{color:var(--ink-30);font-family:"Space Mono",monospace;font-size:.85em}
+.gpt-ans li::marker{color:var(--ink-30);font-family:"Heebo",sans-serif;font-size:.85em}
 .skel{display:grid;gap:11px;margin-top:14px}
 .skel i{display:block;height:7px;border-radius:4px;background:rgba(255,255,255,.13)}
 .gpt-ans::after{content:"";position:absolute;inset-inline:0;bottom:0;height:110px;background:linear-gradient(180deg,rgba(29,38,41,0),#1d2629 88%)}
@@ -317,12 +338,11 @@ html,body{overflow-x:clip}
   .card:hover::before{opacity:1}
   .card:hover .chip{transform:rotate(-6deg) scale(1.06)}
 }
-.chip{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:var(--primary-50);color:var(--navy);margin-bottom:16px;transition:transform .35s var(--ease)}
+.chip{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--primary-50);color:var(--navy);margin-bottom:16px;transition:transform .35s var(--ease)}
 .chip .ico{font-size:28px}
 .card h4{margin:0 0 6px;font-size:20.5px;font-weight:800;line-height:1.3;color:var(--space)}
 .card p{margin:0;font-size:16.5px;line-height:1.7;color:var(--ink-60)}
-.card.warm{background:linear-gradient(160deg,#fff 40%,var(--warm-50));border-color:rgba(245,162,93,.22)}
-.card.warm .chip{background:#ffe9d6;color:#b4581a}
+.card.warm{background:linear-gradient(160deg,#fff 40%,var(--warm-50));border-color:rgba(31,184,205,.22)}
 .card.feat h4{font-size:24px}
 .card.feat p{font-size:17.5px}
 .card.mint{background:linear-gradient(160deg,#fff 30%,var(--mint-100))}
@@ -331,60 +351,28 @@ html,body{overflow-x:clip}
 .card.deep p{color:var(--primary-light);font-size:19px}
 .card.deep .chip{background:rgba(255,255,255,.08);color:var(--primary-light)}
 .card .deco{position:absolute;inset-inline-end:-38px;bottom:-44px;width:150px;height:150px;opacity:.05;color:var(--navy)}
-.card.warm .deco{color:#b4581a;opacity:.08}
 .card.deep .deco{color:var(--primary);opacity:.12}
-.ben-foot{display:flex;flex-direction:column;gap:22px;align-items:flex-start;margin-top:8px;padding:28px 24px;border-radius:24px;background:#fff;border:1px dashed rgba(19,52,59,.18)}
-.ben-foot .btn{flex:none;white-space:nowrap}
-.ben-foot p{margin:0;font-size:19px;color:var(--ink-60);display:flex;gap:14px;align-items:flex-start}
-.ben-foot p strong{color:var(--space)}
-.booklets-sm{position:relative;width:62px;height:72px;flex:none}
-.booklets-sm img{position:absolute;width:46px;border-radius:4px;box-shadow:0 6px 14px -6px rgba(19,52,59,.5)}
-.booklets-sm img:first-child{inset-inline-start:0;top:6px;transform:rotate(6deg)}
-.booklets-sm img:last-child{inset-inline-start:16px;top:0;transform:rotate(-5deg)}
+.ben-foot{display:flex;justify-content:center;margin-top:8px}
 
-/* ---------- OFFICE ---------- */
-.office .glow.a{top:-240px;inset-inline-end:-220px}
-.office-head{max-width:780px;margin-bottom:40px}
-.office .h2{color:#fff}
-.office .h2 b{display:block;color:var(--primary);font-weight:900}
-.office .lead{margin-top:18px;color:rgba(255,255,255,.78)!important}
-.ogrid{display:grid;gap:12px}
-.oc{position:relative;display:flex;gap:14px;align-items:flex-start;padding:18px 18px 16px;border-radius:18px;background:rgba(255,255,255,.045);border:1px solid rgba(146,220,226,.14);transition:border-color .3s,background .3s,transform .3s var(--ease)}
-@media (hover:hover) and (pointer:fine){.oc:hover{border-color:rgba(146,220,226,.4);background:rgba(255,255,255,.07);transform:translateY(-3px)}}
-.oc-ic{width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;background:rgba(31,184,205,.14);color:var(--primary-light)}
-.oc-ic .ico{font-size:23px}
-.oc h4{margin:0 0 3px;font-size:18px;font-weight:800;line-height:1.35;color:#fff}
-.oc p{margin:0;font-size:15.5px;line-height:1.6;color:rgba(255,255,255,.7)!important}
-.oc.big{background:linear-gradient(150deg,rgba(31,184,205,.2),rgba(31,184,205,.05));border-color:rgba(146,220,226,.32)}
-.oc.big .oc-ic{background:var(--primary);color:var(--btn-ink)}
-.oc.big h4{font-size:clamp(20px,2.4vw,24px)}
-.oc.big p{font-size:16.5px;color:rgba(255,255,255,.84)!important}
-.home-box{margin-top:34px;padding:24px 22px;border-radius:22px;background:rgba(245,162,93,.07);border:1px solid rgba(245,162,93,.28)}
-.home-box h3{font-size:22px;font-weight:900;color:#fff;margin-bottom:14px}
-.home-list{list-style:none;margin:0;padding:0;display:grid;gap:10px 28px}
-.home-list li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.55;color:rgba(255,255,255,.72)}
-.home-list li b{color:#fff;font-weight:800}
-.home-list svg{width:20px;height:20px;flex:none;margin-top:2px;color:var(--warm)}
-.access{display:flex;gap:16px;align-items:flex-start;max-width:860px;margin:48px auto 0;padding:24px 22px;border-radius:22px;background:#fff;color:var(--ink);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.access{display:flex;gap:16px;align-items:flex-start;max-width:860px;margin:52px auto 0;padding:24px 22px;border-radius:32px;background:#fff;color:var(--ink);border:1px solid rgba(31,184,205,.28);box-shadow:var(--shadow-soft)}
 .access h3{font-size:clamp(21px,2.6vw,25px);font-weight:900;color:var(--space);margin-bottom:10px}
 .access p{color:var(--ink-60)!important;font-size:17px;line-height:1.7;margin:0 0 .5em}
 .access p:last-child{margin:0}
 .access strong{color:var(--space);background-image:linear-gradient(180deg,transparent 62%,rgba(31,184,205,.3) 62%)}
-.acc-ic{width:48px;height:48px;border-radius:14px;flex:none;display:grid;place-items:center;background:var(--warm-50);color:#b4581a}
+.acc-ic{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--warm-50);color:var(--navy)}
 .acc-ic .ico{font-size:26px}
-.facts-line{max-width:860px;margin:20px auto 0;padding:0 12px;font-size:15.5px;line-height:1.75;text-align:center;color:rgba(255,255,255,.62)!important}
-.facts-line strong{color:var(--primary-light)}
+.facts-line{max-width:860px;margin:20px auto 0;padding:0 12px;font-size:15.5px;line-height:1.75;text-align:center;color:var(--ink-60)}
 
 /* ---------- STACK ---------- */
 .sec.stack-sec{padding-bottom:0}
-.stack-sec .h2{margin-bottom:34px}
+.stack-sec .h2{margin-bottom:14px}
+.stack-sec .lead{margin-bottom:30px}
 .stack{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:860px;margin-inline:auto}
-.stack li{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start;padding:20px 20px 20px 18px;border-radius:18px;background:#fff;border:1px solid rgba(19,52,59,.08);box-shadow:var(--shadow-soft)}
+.stack li{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start;padding:20px 22px 20px 20px;border-radius:30px;background:#fff;border:1px solid rgba(19,52,59,.08);box-shadow:var(--shadow-soft)}
 .js .stack li{opacity:0;transform:translateY(22px) scale(.985);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .js .stack li.in{opacity:1;transform:none}
-.st-ic{grid-row:span 2;width:48px;height:48px;border-radius:14px;background:var(--primary-50);color:var(--navy);display:grid;place-items:center;position:relative}
+.st-ic{grid-row:span 2;width:48px;height:48px;border-radius:50%;background:var(--primary-50);color:var(--navy);display:grid;place-items:center;position:relative}
 .st-ic .ico{font-size:26px}
-.st-ic .n{position:absolute;top:-8px;inset-inline-end:-8px;font:700 10px/1 "Space Mono",monospace;background:var(--space);color:var(--primary-light);padding:4px 5px;border-radius:6px;direction:ltr}
 .stack h4{margin:0;font-size:19.5px;font-weight:800;line-height:1.4;color:var(--space)}
 .stack p{margin:0;font-size:16.5px;line-height:1.65;color:var(--ink-60)}
 .stack li.hl{background:linear-gradient(150deg,#fff 50%,var(--mint-100));border-color:rgba(31,184,205,.3)}
@@ -392,6 +380,9 @@ html,body{overflow-x:clip}
 .book-pair{display:flex;gap:10px;margin-top:12px}
 .book-pair img{width:74px;border-radius:5px;box-shadow:0 10px 20px -10px rgba(19,52,59,.5);transform:rotate(-2deg)}
 .book-pair img+img{transform:rotate(2.5deg)}
+.stack li.star{background:linear-gradient(150deg,#fff 30%,#d3f0f3);border-color:rgba(31,184,205,.5)}
+.star .st-ic{width:92px;height:78px;border-radius:0;background:none}
+.star h4{font-size:23px}
 .stack-line{max-width:860px;margin:34px auto 0;height:2px;background:linear-gradient(90deg,transparent,var(--primary),transparent);transform-origin:center}
 .js .stack-line{transform:scaleX(0);transition:transform 1s var(--ease)}
 .js .stack-line.in{transform:scaleX(1)}
@@ -407,6 +398,12 @@ html,body{overflow-x:clip}
 .price{display:flex;align-items:baseline;justify-content:center;gap:14px;color:#fff;line-height:1;margin:6px 0 18px}
 .price .num{font-size:clamp(120px,28vw,190px);font-weight:900;letter-spacing:-.05em;text-shadow:0 0 60px rgba(31,184,205,.45)}
 .price .cur{font-size:clamp(46px,9vw,72px);font-weight:800;color:var(--primary)}
+.until{margin:0 auto 26px;max-width:380px}
+.until p{margin:0;font-size:16.5px;color:rgba(255,255,255,.82)}
+.clock{display:flex;direction:rtl;justify-content:center;gap:10px;margin:12px 0}
+.clock span{min-width:84px;padding:10px 8px 9px;border-radius:26px;background:rgba(146,220,226,.1);border:1px solid rgba(146,220,226,.22);font-size:14px;line-height:1.3;color:var(--primary-light)}
+.clock b{display:block;font-size:30px;line-height:1.15;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.demo-note{position:fixed;z-index:60;top:0;inset-inline:0;padding:5px 12px;background:#fff;color:var(--space);font-size:14px;font-weight:700;text-align:center;box-shadow:var(--shadow-soft)}
 .price-sub{font-size:clamp(20px,2.6vw,24px);font-weight:800;color:#fff;margin-bottom:12px}
 .price-par{max-width:30em;margin:0 auto 34px;color:rgba(255,255,255,.75)!important;font-size:17.5px}
 .price-sec .cta-block{align-items:center}
@@ -425,7 +422,7 @@ html,body{overflow-x:clip}
 .about-grid{display:grid;gap:34px;align-items:start}
 .portrait{position:relative;width:180px;height:180px;flex:none}
 .portrait img{width:180px;height:180px;border-radius:50%;object-fit:cover;object-position:50% 22%;position:relative;z-index:1;border:5px solid #fff;box-shadow:var(--shadow-lift)}
-.portrait::before{content:"";position:absolute;inset:-12px;border-radius:50%;background:conic-gradient(from 200deg,var(--primary),var(--primary-light),var(--warm),var(--primary));opacity:.5;filter:blur(1px)}
+.portrait::before{content:"";position:absolute;inset:-12px;border-radius:50%;background:conic-gradient(from 200deg,var(--primary),var(--primary-light),#e6f6f8,var(--primary));opacity:.5;filter:blur(1px)}
 .portrait::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:var(--paper)}
 .about .h2{margin-bottom:22px}
 .about-text{max-width:660px}
@@ -441,7 +438,7 @@ html,body{overflow-x:clip}
 /* ---------- FIT ---------- */
 .fit .glow.a{top:-260px;inset-inline-start:-160px}
 .fit-grid{display:grid;gap:16px}
-.fit-col{border-radius:24px;padding:28px 24px;position:relative}
+.fit-col{border-radius:32px;padding:28px 24px;position:relative}
 .fit-col h3{font-size:24px;font-weight:900;margin-bottom:18px;display:flex;align-items:center;gap:12px}
 .fit-col ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .fit-col li{display:flex;gap:12px;align-items:flex-start;font-size:17.5px;line-height:1.6}
@@ -463,9 +460,9 @@ html,body{overflow-x:clip}
 /* ---------- FAQ ---------- */
 .faq .h2{margin-bottom:36px}
 .faq-list{max-width:820px;margin-inline:auto;display:grid;gap:12px}
-.faq details{background:#fff;border:1px solid rgba(19,52,59,.09);border-radius:18px;box-shadow:var(--shadow-soft);transition:border-color .3s,box-shadow .3s}
+.faq details{background:#fff;border:1px solid rgba(19,52,59,.09);border-radius:28px;box-shadow:var(--shadow-soft);transition:border-color .3s,box-shadow .3s}
 .faq details[open]{border-color:rgba(31,184,205,.4);box-shadow:var(--shadow-lift)}
-.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;font-size:18.5px;font-weight:800;color:var(--space);line-height:1.4;border-radius:18px}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;font-size:18.5px;font-weight:800;color:var(--space);line-height:1.4;border-radius:28px}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary .pm{position:relative;width:30px;height:30px;border-radius:50%;background:var(--primary-50);flex:none;transition:background .3s,transform .4s var(--ease)}
 .faq summary .pm::before,.faq summary .pm::after{content:"";position:absolute;top:50%;left:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:var(--navy);border-radius:2px;transition:transform .4s var(--ease)}
@@ -508,6 +505,68 @@ html,body{overflow-x:clip}
 .foot a{color:var(--primary-light);text-underline-offset:3px}
 .foot .fine{color:rgba(255,255,255,.45);font-size:13.5px}
 
+/* ---------- בית הרעיונות: הצצה במסך הראשון ---------- */
+.peek{display:flex;align-items:center;gap:14px;width:100%;max-width:430px;padding:8px 10px 8px 18px;border-radius:999px;background:#fff;border:1px solid rgba(31,184,205,.32);box-shadow:var(--shadow-soft);text-decoration:none;color:var(--ink);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.pk-im{position:relative;width:82px;height:69px;flex:none;border-radius:40px}
+.pk-im img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(.86);transition:opacity .5s,transform .6s var(--ease)}
+.pk-im img.on{opacity:1;transform:none}
+.pk-t{flex:1;min-width:0;line-height:1.35}
+.pk-t b{display:block;font-size:17.5px;font-weight:800;color:var(--space)}
+.pk-t span{display:block;font-size:15.5px;color:var(--ink-60)}
+.pk-t em{font-style:normal;font-weight:800;color:#0b7382}
+.peek>svg{width:22px;height:22px;flex:none;color:#0b7382}
+@media (hover:hover) and (pointer:fine){.peek:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}}
+
+/* ---------- בית הרעיונות ---------- */
+.ideas{padding-block:64px 76px;background:linear-gradient(180deg,#d9f2f5 0%,#eaf7f7 46%,#fbf7f0 100%)}
+.i-grid{display:grid;grid-template-columns:minmax(0,1fr)}
+.i-tag{display:inline-block;margin-bottom:14px;padding:5px 16px;border-radius:999px;background:var(--navy);color:#fff;font-size:15px;font-weight:700}
+.ideas .h2 b{display:block;color:#0b7382;font-weight:900}
+.i-head .lead{margin:16px 0 0;line-height:1.65}
+.i-head .lead strong{color:var(--space)}
+.i-stage{position:relative;margin:14px -20px 0;aspect-ratio:1/.95;container-type:inline-size}
+.i-stage::before{content:"";position:absolute;inset:8% 4% 2%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.55) 60%,rgba(255,255,255,0))}
+.i-3d,.i-still{position:absolute;inset-inline:0;bottom:0;aspect-ratio:1/.924}
+.i-3d{opacity:0;transition:opacity .35s}
+.i-stage.live .i-3d{opacity:1}
+.i-still img{position:absolute;left:50%;top:50%;width:110%;max-width:none;transform:translate(-50%,-50%);transition:opacity .35s}
+@container (min-width:700px){.i-still img{width:100%}.i-3d,.i-still{aspect-ratio:1/.84}}
+.i-still img.out{opacity:0}
+.i-stage.live .i-still{opacity:0;transition:opacity .3s .3s}
+.i-idea{position:relative;z-index:10;margin-top:10px;padding:18px 24px 20px;border-radius:32px;background:#fff;border:1px solid rgba(31,184,205,.24);box-shadow:var(--shadow-soft);min-height:142px}
+.i-in{transition:opacity .22s,transform .32s var(--ease)}
+.i-idea.swap .i-in{opacity:0;transform:translateY(8px)}
+.i-idea small{display:block;font-size:15px;font-weight:700;color:#0b7382}
+.i-idea h3{margin:2px 0 4px;font-size:25px;font-weight:900;color:var(--space)}
+.i-idea p{text-wrap:pretty;margin:0;font-size:17.5px;line-height:1.5;color:var(--ink-60)}
+.i-pick{margin-top:18px}
+.i-pick>p{margin:0 0 10px;font-size:16px;font-weight:600;color:var(--ink-60)}
+.i-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.i-chips button{min-height:48px;padding:8px 6px;border:1.5px solid rgba(17,79,86,.2);border-radius:999px;background:#fff;color:var(--navy);font:700 16.5px/1.2 "Heebo",sans-serif;cursor:pointer;touch-action:manipulation;transition:background .25s,color .25s,border-color .25s}
+.i-chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+@media (hover:hover) and (pointer:fine){.i-chips button:not([aria-pressed=true]):hover{border-color:var(--primary);background:var(--primary-50)}}
+.i-foot{margin-top:26px}
+.i-nums{display:flex;gap:28px;margin:0 0 10px}
+.i-nums span{font-size:16px;line-height:1.3;color:var(--ink-60)}
+.i-nums b{display:block;font-size:34px;line-height:1.1;font-weight:900;color:var(--space)}
+.i-foot>p{font-size:16.5px;line-height:1.6;color:var(--ink-60);margin-bottom:18px;max-width:32em}
+@media (min-width:600px) and (max-width:979px){.i-stage{margin-inline:auto;width:min(100%,620px)}.i-chips{grid-template-columns:repeat(6,1fr)}}
+@media (min-width:980px){
+  .ideas{padding-block:72px 80px}
+  .ideas>.wrap{max-width:1420px;padding-inline:44px}
+  .i-grid{grid-template-columns:minmax(0,.78fr) minmax(0,1fr);column-gap:clamp(24px,3.4vw,64px);grid-template-rows:auto auto auto 1fr}
+  .i-stage{grid-column:2;grid-row:1/5;align-self:center;margin:0}
+  .i-head,.i-idea,.i-pick,.i-foot{grid-column:1}
+  .ideas .h2{font-size:clamp(40px,3.5vw,54px)}
+  .i-idea{margin-top:16px;min-height:0}
+  .i-pick{grid-row:2;margin-top:20px}
+  .i-idea{grid-row:3}
+  .i-foot{grid-row:4;margin-top:20px;display:grid;grid-template-columns:auto 1fr;gap:4px 28px;align-items:center}
+  .i-foot>p{margin:0;font-size:16px}
+  .i-foot .btn{grid-column:1/3;justify-self:start;margin-top:12px}
+  .i-nums{margin:0}
+}
+
 /* ---------- FLOAT CTA ---------- */
 .float{position:fixed;inset-inline:12px;bottom:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;transform:translateY(140%);transition:transform .45s var(--ease);display:flex}
 .float.on{transform:none}
@@ -527,11 +586,7 @@ html,body{overflow-x:clip}
   .duel{grid-template-columns:1fr 1fr}
   .ask-fork{display:block}
   .ask{margin-bottom:0}
-  .ogrid{grid-template-columns:1fr 1fr}
-  .oc.big{grid-column:span 2}
-  .home-list{grid-template-columns:1fr 1fr}
   .fit-grid{grid-template-columns:1.1fr 1fr}
-  .ben-foot{flex-direction:row;align-items:center;justify-content:space-between;padding:26px 30px}
   .stack li{padding:22px 26px 22px 22px}
   .about-grid{grid-template-columns:auto 1fr;gap:52px}
   .portrait,.portrait img{width:220px;height:220px}
@@ -555,9 +610,6 @@ html,body{overflow-x:clip}
   .proofs figure:first-child{grid-row:auto}
   .day-head{margin-inline:auto;text-align:center}
   .day-head .eyebrow{justify-content:center}
-  .ogrid{grid-template-columns:repeat(6,1fr)}
-  .oc{grid-column:span 2}
-  .oc.big{grid-column:span 4;padding:24px 24px 22px}
 }
 @media (max-width:979px){
   .phone-stage{margin-top:6px}
@@ -580,19 +632,12 @@ html,body{overflow-x:clip}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-sun-horizon" viewBox="0 0 256 256"><path d="M192,144a64.33,64.33,0,0,1-2,16H66a64,64,0,1,1,126-16Z" opacity="0.2"/><path d="M240,152H199.55a73.54,73.54,0,0,0,.45-8,72,72,0,0,0-144,0,73.54,73.54,0,0,0,.45,8H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM72,144a56,56,0,1,1,111.41,8H72.59A56.13,56.13,0,0,1,72,144Zm144,56a8,8,0,0,1-8,8H48a8,8,0,0,1,0-16H208A8,8,0,0,1,216,200ZM72.84,43.58a8,8,0,0,1,14.32-7.16l8,16a8,8,0,0,1-14.32,7.16Zm-56,48.84a8,8,0,0,1,10.74-3.57l16,8a8,8,0,0,1-7.16,14.31l-16-8A8,8,0,0,1,16.84,92.42Zm192,15.16a8,8,0,0,1,3.58-10.73l16-8a8,8,0,1,1,7.16,14.31l-16,8a8,8,0,0,1-10.74-3.58Zm-48-55.16,8-16a8,8,0,0,1,14.32,7.16l-8,16a8,8,0,1,1-14.32-7.16Z"/></symbol>
 <symbol id="i-calendar-check" viewBox="0 0 256 256"><path d="M216,48V88H40V48a8,8,0,0,1,8-8H208A8,8,0,0,1,216,48Z" opacity="0.2"/><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-38.34-85.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35A8,8,0,0,1,169.66,122.34Z"/></symbol>
-<symbol id="i-package" viewBox="0 0 256 256"><path d="M128,129.09V232a8,8,0,0,1-3.84-1l-88-48.18a8,8,0,0,1-4.16-7V80.18a8,8,0,0,1,.7-3.25Z" opacity="0.2"/><path d="M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44-29.77,16.3-80.35-44ZM128,120,47.66,76l33.9-18.56,80.34,44ZM40,90l80,43.78v85.79L40,175.82Zm176,85.78h0l-80,43.79V133.82l32-17.51V152a8,8,0,0,0,16,0V107.55L216,90v85.77Z"/></symbol>
-<symbol id="i-magnifying-glass" viewBox="0 0 256 256"><path d="M192,112a80,80,0,1,1-80-80A80,80,0,0,1,192,112Z" opacity="0.2"/><path d="M229.66,218.34,179.6,168.28a88.21,88.21,0,1,0-11.32,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol>
 <symbol id="i-coins" viewBox="0 0 256 256"><path d="M240,132c0,19.88-35.82,36-80,36-19.6,0-37.56-3.17-51.47-8.44h0C146.76,156.85,176,142,176,124V96.72h0C212.52,100.06,240,114.58,240,132ZM176,84c0-19.88-35.82-36-80-36S16,64.12,16,84s35.82,36,80,36S176,103.88,176,84Z" opacity="0.2"/><path d="M184,89.57V84c0-25.08-37.83-44-88-44S8,58.92,8,84v40c0,20.89,26.25,37.49,64,42.46V172c0,25.08,37.83,44,88,44s88-18.92,88-44V132C248,111.3,222.58,94.68,184,89.57ZM232,132c0,13.22-30.79,28-72,28-3.73,0-7.43-.13-11.08-.37C170.49,151.77,184,139,184,124V105.74C213.87,110.19,232,122.27,232,132ZM72,150.25V126.46A183.74,183.74,0,0,0,96,128a183.74,183.74,0,0,0,24-1.54v23.79A163,163,0,0,1,96,152,163,163,0,0,1,72,150.25Zm96-40.32V124c0,8.39-12.41,17.4-32,22.87V123.5C148.91,120.37,159.84,115.71,168,109.93ZM96,56c41.21,0,72,14.78,72,28s-30.79,28-72,28S24,97.22,24,84,54.79,56,96,56ZM24,124V109.93c8.16,5.78,19.09,10.44,32,13.57v23.37C36.41,141.4,24,132.39,24,124Zm64,48v-4.17c2.63.1,5.29.17,8,.17,3.88,0,7.67-.13,11.39-.35A121.92,121.92,0,0,0,120,171.41v23.46C100.41,189.4,88,180.39,88,172Zm48,26.25V174.4a179.48,179.48,0,0,0,24,1.6,183.74,183.74,0,0,0,24-1.54v23.79a165.45,165.45,0,0,1-48,0Zm64-3.38V171.5c12.91-3.13,23.84-7.79,32-13.57V172C232,180.39,219.59,189.4,200,194.87Z"/></symbol>
-<symbol id="i-receipt" viewBox="0 0 256 256"><path d="M224,56V208l-32-16-32,16-32-16L96,208,64,192,32,208V56a8,8,0,0,1,8-8H216A8,8,0,0,1,224,56Z" opacity="0.2"/><path d="M72,104a8,8,0,0,1,8-8h96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,104Zm8,40h96a8,8,0,0,0,0-16H80a8,8,0,0,0,0,16ZM232,56V208a8,8,0,0,1-11.58,7.15L192,200.94l-28.42,14.21a8,8,0,0,1-7.16,0L128,200.94,99.58,215.15a8,8,0,0,1-7.16,0L64,200.94,35.58,215.15A8,8,0,0,1,24,208V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V195.06l20.42-10.22a8,8,0,0,1,7.16,0L96,199.06l28.42-14.22a8,8,0,0,1,7.16,0L160,199.06l28.42-14.22a8,8,0,0,1,7.16,0L216,195.06Z"/></symbol>
 <symbol id="i-bell-ringing" viewBox="0 0 256 256"><path d="M208,192H48a8,8,0,0,1-6.88-12C47.71,168.6,56,147.81,56,112a72,72,0,0,1,144,0c0,35.82,8.3,56.6,14.9,68A8,8,0,0,1,208,192Z" opacity="0.2"/><path d="M224,71.1a8,8,0,0,1-10.78-3.42,94.13,94.13,0,0,0-33.46-36.91,8,8,0,1,1,8.54-13.54,111.46,111.46,0,0,1,39.12,43.09A8,8,0,0,1,224,71.1ZM35.71,72a8,8,0,0,0,7.1-4.32A94.13,94.13,0,0,1,76.27,30.77a8,8,0,1,0-8.54-13.54A111.46,111.46,0,0,0,28.61,60.32,8,8,0,0,0,35.71,72Zm186.1,103.94A16,16,0,0,1,208,200H167.2a40,40,0,0,1-78.4,0H48a16,16,0,0,1-13.79-24.06C43.22,160.39,48,138.28,48,112a80,80,0,0,1,160,0C208,138.27,212.78,160.38,221.81,175.94ZM150.62,200H105.38a24,24,0,0,0,45.24,0ZM208,184c-10.64-18.27-16-42.49-16-72a64,64,0,0,0-128,0c0,29.52-5.38,53.74-16,72Z"/></symbol>
 <symbol id="i-clipboard-text" viewBox="0 0 256 256"><path d="M208,48V216a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V48a8,8,0,0,1,8-8H96a39.83,39.83,0,0,0-8,24v8h80V64a39.83,39.83,0,0,0-8-24h40A8,8,0,0,1,208,48Z" opacity="0.2"/><path d="M168,152a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,152Zm-8-40H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm56-64V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V48A16,16,0,0,1,56,32H92.26a47.92,47.92,0,0,1,71.48,0H200A16,16,0,0,1,216,48ZM96,64h64a32,32,0,0,0-64,0ZM200,48H173.25A47.93,47.93,0,0,1,176,64v8a8,8,0,0,1-8,8H88a8,8,0,0,1-8-8V64a47.93,47.93,0,0,1,2.75-16H56V216H200Z"/></symbol>
 <symbol id="i-handshake" viewBox="0 0 256 256"><path d="M200,152l-40,40L96,176,40,136,72.68,70.63,128,56l55.32,14.63L183.6,72H144L98.34,116.29a8,8,0,0,0,1.38,12.42C117.23,139.9,141,139.13,160,120Z" opacity="0.2"/><path d="M254.3,107.91,228.78,56.85a16,16,0,0,0-21.47-7.15L182.44,62.13,130.05,48.27a8.14,8.14,0,0,0-4.1,0L73.56,62.13,48.69,49.7a16,16,0,0,0-21.47,7.15L1.7,107.9a16,16,0,0,0,7.15,21.47l27,13.51,55.49,39.63a8.06,8.06,0,0,0,2.71,1.25l64,16a8,8,0,0,0,7.6-2.1l55.07-55.08,26.42-13.21a16,16,0,0,0,7.15-21.46Zm-54.89,33.37L165,113.72a8,8,0,0,0-10.68.61C136.51,132.27,116.66,130,104,122L147.24,80h31.81l27.21,54.41ZM41.53,64,62,74.22,36.43,125.27,16,115.06Zm116,119.13L99.42,168.61l-49.2-35.14,28-56L128,64.28l9.8,2.59-45,43.68-.08.09a16,16,0,0,0,2.72,24.81c20.56,13.13,45.37,11,64.91-5L188,152.66Zm62-57.87-25.52-51L214.47,64,240,115.06Zm-87.75,92.67a8,8,0,0,1-7.75,6.06,8.13,8.13,0,0,1-1.95-.24L80.41,213.33a7.89,7.89,0,0,1-2.71-1.25L51.35,193.26a8,8,0,0,1,9.3-13l25.11,17.94L126,208.24A8,8,0,0,1,131.82,217.94Z"/></symbol>
-<symbol id="i-folders" viewBox="0 0 256 256"><path d="M232,80v88.89a7.11,7.11,0,0,1-7.11,7.11H200V112a8,8,0,0,0-8-8H120L90.13,81.6a8,8,0,0,0-4.8-1.6H64V56a8,8,0,0,1,8-8h45.33a8,8,0,0,1,4.8,1.6L152,72h72A8,8,0,0,1,232,80Z" opacity="0.2"/><path d="M224,64H154.67L126.93,43.2a16.12,16.12,0,0,0-9.6-3.2H72A16,16,0,0,0,56,56V72H40A16,16,0,0,0,24,88V200a16,16,0,0,0,16,16H192.89A15.13,15.13,0,0,0,208,200.89V184h16.89A15.13,15.13,0,0,0,240,168.89V80A16,16,0,0,0,224,64ZM192,200H40V88H85.33l29.87,22.4A8,8,0,0,0,120,112h72Zm32-32H208V112a16,16,0,0,0-16-16H122.67L94.93,75.2a16.12,16.12,0,0,0-9.6-3.2H72V56h45.33L147.2,78.4A8,8,0,0,0,152,80h72Z"/></symbol>
-<symbol id="i-star" viewBox="0 0 256 256"><path d="M229.06,108.79l-48.7,42,14.88,62.79a8.4,8.4,0,0,1-12.52,9.17L128,189.09,73.28,222.74a8.4,8.4,0,0,1-12.52-9.17l14.88-62.79-48.7-42A8.46,8.46,0,0,1,31.73,94L95.64,88.8l24.62-59.6a8.36,8.36,0,0,1,15.48,0l24.62,59.6L224.27,94A8.46,8.46,0,0,1,229.06,108.79Z" opacity="0.2"/><path d="M239.18,97.26A16.38,16.38,0,0,0,224.92,86l-59-4.76L143.14,26.15a16.36,16.36,0,0,0-30.27,0L90.11,81.23,31.08,86a16.46,16.46,0,0,0-9.37,28.86l45,38.83L53,211.75a16.38,16.38,0,0,0,24.5,17.82L128,198.49l50.53,31.08A16.4,16.4,0,0,0,203,211.75l-13.76-58.07,45-38.83A16.43,16.43,0,0,0,239.18,97.26Zm-15.34,5.47-48.7,42a8,8,0,0,0-2.56,7.91l14.88,62.8a.37.37,0,0,1-.17.48c-.18.14-.23.11-.38,0l-54.72-33.65a8,8,0,0,0-8.38,0L69.09,215.94c-.15.09-.19.12-.38,0a.37.37,0,0,1-.17-.48l14.88-62.8a8,8,0,0,0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16A8,8,0,0,0,103,91.86l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153,91.86a8,8,0,0,0,6.75,4.92l63.92,5.16c.15,0,.24,0,.33.29S224,102.63,223.84,102.73Z"/></symbol>
 <symbol id="i-brain" viewBox="0 0 256 256"><path d="M240,124a48,48,0,0,1-32,45.27h0V176a40,40,0,0,1-80,0,40,40,0,0,1-80,0v-6.73h0a48,48,0,0,1,0-90.54V72a40,40,0,0,1,80,0,40,40,0,0,1,80,0v6.73A48,48,0,0,1,240,124Z" opacity="0.2"/><path d="M248,124a56.11,56.11,0,0,0-32-50.61V72a48,48,0,0,0-88-26.49A48,48,0,0,0,40,72v1.39a56,56,0,0,0,0,101.2V176a48,48,0,0,0,88,26.49A48,48,0,0,0,216,176v-1.41A56.09,56.09,0,0,0,248,124ZM88,208a32,32,0,0,1-31.81-28.56A55.87,55.87,0,0,0,64,180h8a8,8,0,0,0,0-16H64A40,40,0,0,1,50.67,86.27,8,8,0,0,0,56,78.73V72a32,32,0,0,1,64,0v68.26A47.8,47.8,0,0,0,88,128a8,8,0,0,0,0,16,32,32,0,0,1,0,64Zm104-44h-8a8,8,0,0,0,0,16h8a55.87,55.87,0,0,0,7.81-.56A32,32,0,1,1,168,144a8,8,0,0,0,0-16,47.8,47.8,0,0,0-32,12.26V72a32,32,0,0,1,64,0v6.73a8,8,0,0,0,5.33,7.54A40,40,0,0,1,192,164Zm16-52a8,8,0,0,1-8,8h-4a36,36,0,0,1-36-36V80a8,8,0,0,1,16,0v4a20,20,0,0,0,20,20h4A8,8,0,0,1,208,112ZM60,120H56a8,8,0,0,1,0-16h4A20,20,0,0,0,80,84V80a8,8,0,0,1,16,0v4A36,36,0,0,1,60,120Z"/></symbol>
-<symbol id="i-scales" viewBox="0 0 256 256"><path d="M56,88l32,80c0,17.67-20,24-32,24s-32-6.33-32-24ZM200,56l-32,80c0,17.67,20,24,32,24s32-6.33,32-24Z" opacity="0.2"/><path d="M239.43,133l-32-80h0a8,8,0,0,0-9.16-4.84L136,62V40a8,8,0,0,0-16,0V65.58L54.26,80.19A8,8,0,0,0,48.57,85h0v.06L16.57,165a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32a7.92,7.92,0,0,0-.57-3L66.92,93.77,120,82V208H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16H136V78.42L187,67.1,160.57,133a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32A7.92,7.92,0,0,0,239.43,133ZM56,184c-7.53,0-22.76-3.61-23.93-14.64L56,109.54l23.93,59.82C78.76,180.39,63.53,184,56,184Zm144-32c-7.53,0-22.76-3.61-23.93-14.64L200,77.54l23.93,59.82C222.76,148.39,207.53,152,200,152Z"/></symbol>
 <symbol id="i-key" viewBox="0 0 256 256"><path d="M232,98.36C230.73,136.92,198.67,168,160.09,168a71.68,71.68,0,0,1-26.92-5.17h0L120,176H96v24H72v24H40a8,8,0,0,1-8-8V187.31a8,8,0,0,1,2.34-5.65l58.83-58.83h0A71.68,71.68,0,0,1,88,95.91c0-38.58,31.08-70.64,69.64-71.87A72,72,0,0,1,232,98.36Z" opacity="0.2"/><path d="M216.57,39.43A80,80,0,0,0,83.91,120.78L28.69,176A15.86,15.86,0,0,0,24,187.31V216a16,16,0,0,0,16,16H72a8,8,0,0,0,8-8V208H96a8,8,0,0,0,8-8V184h16a8,8,0,0,0,5.66-2.34l9.56-9.57A79.73,79.73,0,0,0,160,176h.1A80,80,0,0,0,216.57,39.43ZM224,98.1c-1.09,34.09-29.75,61.86-63.89,61.9H160a63.7,63.7,0,0,1-23.65-4.51,8,8,0,0,0-8.84,1.68L116.69,168H96a8,8,0,0,0-8,8v16H72a8,8,0,0,0-8,8v16H40V187.31l58.83-58.82a8,8,0,0,0,1.68-8.84A63.72,63.72,0,0,1,96,95.92c0-34.14,27.81-62.8,61.9-63.89A64,64,0,0,1,224,98.1ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></symbol>
 <symbol id="i-envelope-simple-open" viewBox="0 0 256 256"><path d="M224,96l-78.55,56h-34.9L32,96l96-64Z" opacity="0.2"/><path d="M228.44,89.34l-96-64a8,8,0,0,0-8.88,0l-96,64A8,8,0,0,0,24,96V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V96A8,8,0,0,0,228.44,89.34ZM128,41.61l81.91,54.61-67,47.78H113.11l-67-47.78ZM40,200V111.53l65.9,47a8,8,0,0,0,4.65,1.49h34.9a8,8,0,0,0,4.65-1.49l65.9-47V200Z"/></symbol>
 <symbol id="i-microphone" viewBox="0 0 256 256"><path d="M168,64v64a40,40,0,0,1-40,40h0a40,40,0,0,1-40-40V64a40,40,0,0,1,40-40h0A40,40,0,0,1,168,64Z" opacity="0.2"/><path d="M128,176a48.05,48.05,0,0,0,48-48V64a48,48,0,0,0-96,0v64A48.05,48.05,0,0,0,128,176ZM96,64a32,32,0,0,1,64,0v64a32,32,0,0,1-64,0Zm40,143.6V240a8,8,0,0,1-16,0V207.6A80.11,80.11,0,0,1,48,128a8,8,0,0,1,16,0,64,64,0,0,0,128,0,8,8,0,0,1,16,0A80.11,80.11,0,0,1,136,207.6Z"/></symbol>
@@ -600,15 +645,7 @@ html,body{overflow-x:clip}
 <symbol id="i-whatsapp-logo" viewBox="0 0 256 256"><path d="M128,32A96,96,0,0,0,44.89,176.07L32.42,213.46a8,8,0,0,0,10.12,10.12l37.39-12.47A96,96,0,1,0,128,32Zm24,152a80,80,0,0,1-80-80,32,32,0,0,1,32-32l16,32-12.32,18.47a48.19,48.19,0,0,0,25.85,25.85L152,136l32,16A32,32,0,0,1,152,184Z" opacity="0.2"/><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.62-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></symbol>
 <symbol id="i-device-mobile" viewBox="0 0 256 256"><path d="M192,56V200H64V56Z" opacity="0.2"/><path d="M176,16H80A24,24,0,0,0,56,40V216a24,24,0,0,0,24,24h96a24,24,0,0,0,24-24V40A24,24,0,0,0,176,16ZM72,64H184V192H72Zm8-32h96a8,8,0,0,1,8,8v8H72V40A8,8,0,0,1,80,32Zm96,192H80a8,8,0,0,1-8-8v-8H184v8A8,8,0,0,1,176,224Z"/></symbol>
 <symbol id="i-shield-check" viewBox="0 0 256 256"><path d="M216,56v56c0,96-88,120-88,120S40,208,40,112V56a8,8,0,0,1,8-8H208A8,8,0,0,1,216,56Z" opacity="0.2"/><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></symbol>
-<symbol id="i-lifebuoy" viewBox="0 0 256 256"><path d="M195.88,195.88l-39.6-39.6a40,40,0,0,0,0-56.56l39.6-39.6A96,96,0,0,1,195.88,195.88ZM60.12,60.12a96,96,0,0,0,0,135.76l39.6-39.6a40,40,0,0,1,0-56.56Z" opacity="0.2"/><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm39.1,131.79a47.84,47.84,0,0,0,0-55.58l28.5-28.49a87.83,87.83,0,0,1,0,112.56ZM96,128a32,32,0,1,1,32,32A32,32,0,0,1,96,128Zm88.28-67.6L155.79,88.9a47.84,47.84,0,0,0-55.58,0L71.72,60.4a87.83,87.83,0,0,1,112.56,0ZM60.4,71.72l28.5,28.49a47.84,47.84,0,0,0,0,55.58L60.4,184.28a87.83,87.83,0,0,1,0-112.56ZM71.72,195.6l28.49-28.5a47.84,47.84,0,0,0,55.58,0l28.49,28.5a87.83,87.83,0,0,1-112.56,0Z"/></symbol>
-<symbol id="i-user-circle-plus" viewBox="0 0 256 256"><path d="M224,128a95.76,95.76,0,0,1-31.8,71.37A72,72,0,0,0,128,160a40,40,0,1,0-40-40,40,40,0,0,0,40,40,72,72,0,0,0-64.2,39.37h0A96,96,0,1,1,224,128Z" opacity="0.2"/><path d="M168,56a8,8,0,0,1,8-8h16V32a8,8,0,0,1,16,0V48h16a8,8,0,0,1,0,16H208V80a8,8,0,0,1-16,0V64H176A8,8,0,0,1,168,56Zm62.56,54.68a103.92,103.92,0,1,1-85.24-85.24,8,8,0,0,1-2.64,15.78A88.07,88.07,0,0,0,40,128a87.62,87.62,0,0,0,22.24,58.41A79.66,79.66,0,0,1,98.3,157.66a48,48,0,1,1,59.4,0,79.66,79.66,0,0,1,36.06,28.75A87.62,87.62,0,0,0,216,128a88.85,88.85,0,0,0-1.22-14.68,8,8,0,1,1,15.78-2.64ZM128,152a32,32,0,1,0-32-32A32,32,0,0,0,128,152Zm0,64a87.57,87.57,0,0,0,53.92-18.5,64,64,0,0,0-107.84,0A87.57,87.57,0,0,0,128,216Z"/></symbol>
-<symbol id="i-sparkle" viewBox="0 0 256 256"><path d="M194.82,151.43l-55.09,20.3-20.3,55.09a7.92,7.92,0,0,1-14.86,0l-20.3-55.09-55.09-20.3a7.92,7.92,0,0,1,0-14.86l55.09-20.3,20.3-55.09a7.92,7.92,0,0,1,14.86,0l20.3,55.09,55.09,20.3A7.92,7.92,0,0,1,194.82,151.43Z" opacity="0.2"/><path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"/></symbol>
-<symbol id="i-hand-palm" viewBox="0 0 256 256"><path d="M208,116v36a80,80,0,0,1-160,0V76a20,20,0,0,1,40,0V44a20,20,0,0,1,40,0V60a20,20,0,0,1,40,0v56a20,20,0,0,1,40,0Z" opacity="0.2"/><path d="M188,88a27.75,27.75,0,0,0-12,2.71V60a28,28,0,0,0-41.36-24.6A28,28,0,0,0,80,44v6.71A27.75,27.75,0,0,0,68,48,28,28,0,0,0,40,76v76a88,88,0,0,0,176,0V116A28,28,0,0,0,188,88Zm12,64a72,72,0,0,1-144,0V76a12,12,0,0,1,24,0v44a8,8,0,0,0,16,0V44a12,12,0,0,1,24,0v68a8,8,0,0,0,16,0V60a12,12,0,0,1,24,0v68.67A48.08,48.08,0,0,0,120,176a8,8,0,0,0,16,0,32,32,0,0,1,32-32,8,8,0,0,0,8-8V116a12,12,0,0,1,24,0Z"/></symbol>
-<symbol id="i-money" viewBox="0 0 256 256"><path d="M160,128a32,32,0,1,1-32-32A32,32,0,0,1,160,128Zm40-64a48.85,48.85,0,0,0,40,40V64Zm0,128h40V152A48.85,48.85,0,0,0,200,192ZM16,152v40H56A48.85,48.85,0,0,0,16,152Zm0-48A48.85,48.85,0,0,0,56,64H16Z" opacity="0.2"/><path d="M128,88a40,40,0,1,0,40,40A40,40,0,0,0,128,88Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,152ZM240,56H16a8,8,0,0,0-8,8V192a8,8,0,0,0,8,8H240a8,8,0,0,0,8-8V64A8,8,0,0,0,240,56ZM24,72H45.37A40.81,40.81,0,0,1,24,93.37Zm0,112V162.63A40.81,40.81,0,0,1,45.37,184Zm208,0H210.63A40.81,40.81,0,0,1,232,162.63Zm0-38.35A56.78,56.78,0,0,0,193.65,184H62.35A56.78,56.78,0,0,0,24,145.65v-35.3A56.78,56.78,0,0,0,62.35,72h131.3A56.78,56.78,0,0,0,232,110.35Zm0-52.28A40.81,40.81,0,0,1,210.63,72H232Z"/></symbol>
 <symbol id="i-chat-circle-dots" viewBox="0 0 256 256"><path d="M224,128A96,96,0,0,1,79.93,211.11h0L42.54,223.58a8,8,0,0,1-10.12-10.12l12.47-37.39h0A96,96,0,1,1,224,128Z" opacity="0.2"/><path d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-4-1.08,7.85,7.85,0,0,0-2.53.42L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Zm12-88a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm-44,0a12,12,0,1,1-12-12A12,12,0,0,1,96,128Zm88,0a12,12,0,1,1-12-12A12,12,0,0,1,184,128Z"/></symbol>
-<symbol id="i-file-text" viewBox="0 0 256 256"><path d="M208,88H152V32Z" opacity="0.2"/><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></symbol>
-<symbol id="i-lightning" viewBox="0 0 256 256"><path d="M96,240l16-80L48,136,160,16,144,96l64,24Z" opacity="0.2"/><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></symbol>
-<symbol id="i-heart" viewBox="0 0 256 256"><path d="M232,102c0,66-104,122-104,122S24,168,24,102A54,54,0,0,1,78,48c22.59,0,41.94,12.31,50,32,8.06-19.69,27.41-32,50-32A54,54,0,0,1,232,102Z" opacity="0.2"/><path d="M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z"/></symbol>
 <symbol id="i-play" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-5.76,10.25L84.24,222.67A12,12,0,0,1,66,212.42V43.58A12,12,0,0,1,84.24,33.33l138,84.42A12,12,0,0,1,228,128Z" opacity="0.2"/><path d="M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
@@ -631,10 +668,15 @@ html,body{overflow-x:clip}
     <div class="hero-copy">
       <p class="kicker"><span class="sun-dot" aria-hidden="true"></span>עוזר אישי שנכנס לכם <span class="wa-word">לכיס</span></p>
       <h1 class="h1"><span class="l1">הסידורים הקטנים</span> <span class="l1b">של העסק והבית</span> <span class="l2">יוצאים לכם מהראש</span></h1>
-      <p class="hero-line">מקליטים לו בוואטסאפ מה צריך, בעברית. המייל ללקוח, הצעת המחיר שלא חזרו עליה, הקבלות לרואה החשבון, התור לרופא השיניים. אומרים לו פעם אחת, והוא עושה. <strong>אתם רק מאשרים.</strong></p>
+      <p class="hero-line">מקליטים לו בוואטסאפ מה צריך, בעברית. המייל ללקוח, הקבלות לרואה החשבון, התור לרופא השיניים. הוא עושה, <strong>ואתם רק מאשרים.</strong></p>
       <div class="cta-block">
         <a class="btn cta-main" id="heroCta" href="https://pay.grow.link/OTI0NTQ~ec0d8dd205f97a241326d760ecd9f487-NDEyNDE3Mw">נעם, אני רוצה עוזר כזה</a>
-        <p class="cta-note">בלי התקנה ובלי תוכנה, ומדברים איתו בעברית. יודעים לשלוח הודעה בוואטסאפ? אתם מסודרים.</p>
+        <a class="peek" href="#house">
+          <span class="pk-im" id="pkIm" aria-hidden="true"><img class="on" src="house/w/cafe-t.webp" width="220" height="185" alt=""></span>
+          <span class="pk-t"><b>חדש: בית הרעיונות</b><span>רעיונות מוכנים ל<em id="pkW">קייטרינג</em></span></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <p class="cta-note">יודעים לשלוח הודעה בוואטסאפ? אתם מסודרים.</p>
       </div>
     </div>
 
@@ -647,7 +689,7 @@ html,body{overflow-x:clip}
           <div class="wa-head">
             <svg class="back" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <div class="ava"><img src="assets/instinct-stickman.png" width="135" height="355" alt=""></div>
-            <div class="who"><b>Instinct</b><small id="status">מחובר/ת</small></div>
+            <div class="who"><b>אינסטינקט</b><small id="status">מחובר/ת</small></div>
             <div class="acts" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M15 10.5l5-3v9l-5-3M3.5 7h11v10h-11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
               <svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.6.3 1.2 4-2 1.6a11 11 0 0 0 6.2 6.2l1.6-2 4 1.2.3 2.6a2 2 0 0 1-2 2.1A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2.1-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
@@ -655,11 +697,11 @@ html,body{overflow-x:clip}
           </div>
           <div class="chat" id="chat">
             <div class="day-chip">היום</div>
-            <div class="msg in" data-t="07:00">בוקר טוב ☀️ היום: פגישה עם הספק ב-11, שני לקוחות מחכים לתשובה, והטסט לרכב נגמר בעוד 6 ימים.<span class="t">07:00</span></div>
+            <div class="msg in" data-t="07:00">בוקר טוב. היום: פגישה עם הספק ב-11, שני לקוחות מחכים לתשובה, והטסט לרכב נגמר בעוד 6 ימים.<span class="t">07:00</span></div>
             <div class="msg in" data-t="09:20">לקוח שאל במייל כמה עולה התקנה. הכנתי טיוטה בסגנון שלך. לשלוח?<span class="t">09:20</span></div>
-            <div class="msg out" data-t="09:21">כן 👍<span class="t">09:21 <svg class="ticks" aria-hidden="true"><use href="#i-ticks"/></svg></span></div>
-            <div class="msg in" data-t="09:21">נשלח ✓ ושמתי לך תזכורת לחזור אליו ביום ראשון ב-9:00.<span class="t">09:21</span></div>
-            <div class="msg in" data-t="13:40">הקבלות של החודש עברו לתיקייה של רואה החשבון 📁 ותזכורת: מחר משלמים לספק.<span class="t">13:40</span></div>
+            <div class="msg out" data-t="09:21">כן, תשלח<span class="t">09:21 <svg class="ticks" aria-hidden="true"><use href="#i-ticks"/></svg></span></div>
+            <div class="msg in" data-t="09:21">נשלח. ושמתי לך תזכורת לחזור אליו ביום ראשון ב-9:00.<span class="t">09:21</span></div>
+            <div class="msg in" data-t="13:40">הקבלות של החודש עברו לתיקייה של רואה החשבון. ותזכורת: מחר משלמים לספק.<span class="t">13:40</span></div>
             <div class="typing-b" id="typing" aria-hidden="true"><span></span><span></span><span></span></div>
           </div>
           <div class="wa-input" aria-hidden="true">
@@ -672,93 +714,8 @@ html,body{overflow-x:clip}
   </div>
 </section>
 
-<!-- ============ DAY ============ -->
-<section class="day" id="day">
-  <div class="sky" aria-hidden="true"><div class="stars"></div></div>
-  <div class="wrap">
-    <div class="day-head rv">
-      <div class="eyebrow">מחר · <bdi>07:00</bdi> עד <bdi>21:00</bdi></div>
-      <h2 class="h2">תדמיינו שנייה את מחר בבוקר.<span class="soft">לא בעוד חודש, מחר.</span></h2>
-    </div>
-
-    <div class="track" id="track">
-      <div class="line" aria-hidden="true"></div>
-      <div class="marker" id="marker" aria-hidden="true"><span class="sun"></span><span class="moon"></span></div>
-
-      <div class="stop rv">
-        <span class="dot" aria-hidden="true"></span>
-        <div class="time">07:00</div>
-        <div>
-          <p>עוד לפני הקפה מחכה הודעה: מה יש היום בעסק, מי מחכה לתשובה, ומה לא לשכוח.</p>
-          <div class="mini in" aria-hidden="true"><div class="dones brief"><div><span class="bsun"></span><i></i></div><div><span class="bdot"></span><i style="max-width:80%"></i></div><div><span class="bdot"></span><i style="max-width:62%"></i></div></div><span class="t">07:00</span></div>
-        </div>
-      </div>
-
-      <div class="stop rv">
-        <span class="dot" aria-hidden="true"></span>
-        <div class="time">08:40</div>
-        <div>
-          <p>התפנה תור אצל רופא השיניים. הוא ראה את זה במערכת התורים באתר, ותפס אותו לפני כולם.</p>
-          <div class="mini in" aria-hidden="true">התפנה תור לרופא השיניים 🦷 <b>קבעתי לך למחר ב-9:30</b>, והכנסתי ליומן.<span class="t">08:41</span></div>
-        </div>
-      </div>
-
-      <div class="stop rv">
-        <span class="dot" aria-hidden="true"></span>
-        <div class="time">10:15</div>
-        <div>
-          <p>לקוח שאל במייל על מחיר. אתם באמצע עבודה, והתשובה כבר מחכה. רק לאשר.</p>
-          <div class="mini in" aria-hidden="true">משה מהמייל שאל על מחיר. הכנתי טיוטה בסגנון שלך. לשלוח?<span class="t">10:15</span></div>
-          <div class="mini-row end"><div class="mini out mini-yes" aria-hidden="true">כן 👍<span class="t">10:16 <svg class="ticks" aria-hidden="true"><use href="#i-ticks"/></svg></span></div></div>
-        </div>
-      </div>
-
-      <div class="stop rv">
-        <span class="dot" aria-hidden="true"></span>
-        <div class="time">13:00</div>
-        <div>
-          <p>התזכורות שתמיד נופלות, כבר לא נופלות. (והוא קצת נודניק עד שעשיתם.)</p>
-          <div class="mini in" aria-hidden="true">תזכורת 🔔 היום יום אחרון לשלם לספק. וביום חמישי נגמר הביטוח של העסק.<span class="t">13:00</span></div>
-        </div>
-      </div>
-
-      <div class="stop rv">
-        <span class="dot" aria-hidden="true"></span>
-        <div class="time">16:00</div>
-        <div>
-          <p>המזגן שחיכיתם לו ירד מתחת למחיר שקבעתם. אתם לא בדקתם כלום. הוא בדק.</p>
-          <div class="mini in" aria-hidden="true"><span class="drop"><s>4,290 ₪</s> <b>3,890 ₪</b></span>המזגן ירד מתחת למחיר שקבעת 📉 לשלוח לך קישור?<span class="t">16:02</span></div>
-        </div>
-      </div>
-
-      <div class="stop rv">
-        <span class="dot" aria-hidden="true"></span>
-        <div class="time">19:00</div>
-        <div>
-          <p>טסים ביום רביעי? הצ'ק-אין כבר נעשה, והוא אפילו אומר מתי לצאת מהבית.</p>
-          <div class="mini in" aria-hidden="true">עשיתי צ'ק-אין לטיסה של רביעי ✈️ הכרטיסים במייל. ההמראה ב-6:40, כדאי לצאת מהבית ב-3:30.<span class="t">19:00</span></div>
-        </div>
-      </div>
-
-      <div class="stop rv night">
-        <span class="dot" aria-hidden="true"></span>
-        <div class="time">21:00</div>
-        <div>
-          <p>ובערב? הראש שקט. כי כלום לא נפל.</p>
-          <div class="mini in" aria-hidden="true">
-            <div class="dones"><div><svg><use href="#i-check"/></svg><i></i></div><div><svg><use href="#i-check"/></svg><i style="max-width:70%"></i></div><div><svg><use href="#i-check"/></svg><i style="max-width:85%"></i></div><div><svg><use href="#i-check"/></svg><i style="max-width:60%"></i></div></div>
-            <span class="t">21:00</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <p class="day-end rv">זה מה שאני רוצה שיקרה לכם מחר. <span class="soft">ואני אראה לכם בדיוק איך.</span></p>
-  </div>
-</section>
-
 <!-- ============ VS ============ -->
-<section class="sec dark vs gridbg" id="vs">
+<section class="sec dark vs" id="vs">
   <div class="glow a" aria-hidden="true"></div>
   <div class="wrap" style="position:relative">
     <div class="vs-head">
@@ -816,6 +773,116 @@ html,body{overflow-x:clip}
   </div>
 </section>
 
+<!-- ============ בית הרעיונות ============ -->
+<section class="ideas" id="house">
+  <div class="wrap i-grid">
+    <div class="i-head rv">
+      <span class="i-tag">חדש בתוך הקורס</span>
+      <h2 class="h2">אוקיי, ומה עושים איתו?<b>נכנסים לבית הרעיונות.</b></h2>
+      <p class="lead">אנשים אחרים למדו את הכלי, ואז שאלו: "טוב, ומה אני עושה איתו?" אז ראיתי מה אנשים באמת צריכים, ובניתי את הבית הזה. <strong>לא משנה במה אתם עוסקים, יש בו רעיון בשבילכם.</strong></p>
+    </div>
+    <div class="i-stage" id="iStage" role="img" aria-label="בית קטן בתלת ממד שמשתנה לפי המקצוע שבוחרים">
+      <div class="i-still" id="iStill"><img src="house/w/cafe-s.webp" width="800" height="672" alt="" loading="lazy" decoding="async"></div>
+      <div class="i-3d" id="i3d"></div>
+    </div>
+    <div class="i-idea" id="iIdea"><div class="i-in"><small>רעיון לקייטרינג</small><h3>חישוב עלות מנה</h3><p>כמה עולה להכין כל מנה, וכמה נשאר אחריה.</p></div></div>
+    <div class="i-pick">
+      <p id="iLbl">לוחצים על מקצוע, והבית משתנה:</p>
+      <div class="i-chips" id="iChips" role="group" aria-labelledby="iLbl"><button type="button" aria-pressed="true">קייטרינג</button><button type="button" aria-pressed="false">צלם</button><button type="button" aria-pressed="false">קליניקה</button><button type="button" aria-pressed="false">שיפוצים</button><button type="button" aria-pressed="false">מורה</button><button type="button" aria-pressed="false">הבית</button></div>
+    </div>
+    <div class="i-foot">
+      <div class="i-nums"><span><b>340</b>מקצועות</span><span><b><bdi>1,800+</bdi></b>רעיונות</span></div>
+      <p>וזו רק הצצה. בפנים, כל רעיון מגיע עם הסבר צעד אחרי צעד, והודעה מוכנה להעתיק ולשלוח לו.</p>
+      <a class="btn cta-main" href="https://pay.grow.link/OTI0NTQ~ec0d8dd205f97a241326d760ecd9f487-NDEyNDE3Mw">נעם, אני רוצה את הרעיונות שלי</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DAY ============ -->
+<section class="day" id="day">
+  <div class="sky" aria-hidden="true"><div class="stars"></div></div>
+  <div class="wrap">
+    <div class="day-head rv">
+      <div class="eyebrow">מחר · <bdi>07:00</bdi> עד <bdi>21:00</bdi></div>
+      <h2 class="h2">תדמיינו שנייה את מחר בבוקר.<span class="soft">לא בעוד חודש, מחר.</span></h2>
+    </div>
+
+    <div class="track" id="track">
+      <div class="line" aria-hidden="true"></div>
+      <div class="marker" id="marker" aria-hidden="true"><span class="sun"></span><span class="moon"></span></div>
+
+      <div class="stop rv">
+        <span class="dot" aria-hidden="true"></span>
+        <div class="time">07:00</div>
+        <div>
+          <p>עוד לפני הקפה מחכה הודעה: מה יש היום בעסק, מי מחכה לתשובה, ומה לא לשכוח.</p>
+          <div class="mini in" aria-hidden="true"><div class="dones brief"><div><span class="bsun"></span><i></i></div><div><span class="bdot"></span><i style="max-width:80%"></i></div><div><span class="bdot"></span><i style="max-width:62%"></i></div></div><span class="t">07:00</span></div>
+        </div>
+      </div>
+
+      <div class="stop rv">
+        <span class="dot" aria-hidden="true"></span>
+        <div class="time">08:40</div>
+        <div>
+          <p>התפנה תור אצל רופא השיניים. הוא ראה את זה במערכת התורים באתר, ותפס אותו לפני כולם.</p>
+          <div class="mini in" aria-hidden="true">התפנה תור לרופא השיניים. <b>קבעתי לך למחר ב-9:30</b>, והכנסתי ליומן.<span class="t">08:41</span></div>
+        </div>
+      </div>
+
+      <div class="stop rv">
+        <span class="dot" aria-hidden="true"></span>
+        <div class="time">10:15</div>
+        <div>
+          <p>לקוח שאל במייל על מחיר. אתם באמצע עבודה, והתשובה כבר מחכה. רק לאשר.</p>
+          <div class="mini in" aria-hidden="true">משה מהמייל שאל על מחיר. הכנתי טיוטה בסגנון שלך. לשלוח?<span class="t">10:15</span></div>
+          <div class="mini-row end"><div class="mini out mini-yes" aria-hidden="true">כן, תשלח<span class="t">10:16 <svg class="ticks" aria-hidden="true"><use href="#i-ticks"/></svg></span></div></div>
+        </div>
+      </div>
+
+      <div class="stop rv">
+        <span class="dot" aria-hidden="true"></span>
+        <div class="time">13:00</div>
+        <div>
+          <p>התזכורות שתמיד נופלות, כבר לא נופלות. (והוא קצת נודניק עד שעשיתם.)</p>
+          <div class="mini in" aria-hidden="true">תזכורת: היום יום אחרון לשלם לספק. וביום חמישי נגמר הביטוח של העסק.<span class="t">13:00</span></div>
+        </div>
+      </div>
+
+      <div class="stop rv">
+        <span class="dot" aria-hidden="true"></span>
+        <div class="time">16:00</div>
+        <div>
+          <p>המזגן שחיכיתם לו ירד מתחת למחיר שקבעתם. אתם לא בדקתם כלום. הוא בדק.</p>
+          <div class="mini in" aria-hidden="true"><span class="drop"><s>4,290 ₪</s> <b>3,890 ₪</b></span>המזגן ירד מתחת למחיר שקבעת. לשלוח לך קישור?<span class="t">16:02</span></div>
+        </div>
+      </div>
+
+      <div class="stop rv">
+        <span class="dot" aria-hidden="true"></span>
+        <div class="time">19:00</div>
+        <div>
+          <p>טסים ביום רביעי? הצ'ק-אין כבר נעשה, והוא אפילו אומר מתי לצאת מהבית.</p>
+          <div class="mini in" aria-hidden="true">עשיתי צ'ק-אין לטיסה של רביעי. הכרטיסים במייל. ההמראה ב-6:40, כדאי לצאת מהבית ב-3:30.<span class="t">19:00</span></div>
+        </div>
+      </div>
+
+      <div class="stop rv night">
+        <span class="dot" aria-hidden="true"></span>
+        <div class="time">21:00</div>
+        <div>
+          <p>ובערב? הראש שקט. כי כלום לא נפל.</p>
+          <div class="mini in" aria-hidden="true">
+            <div class="dones"><div><svg><use href="#i-check"/></svg><i></i></div><div><svg><use href="#i-check"/></svg><i style="max-width:70%"></i></div><div><svg><use href="#i-check"/></svg><i style="max-width:85%"></i></div><div><svg><use href="#i-check"/></svg><i style="max-width:60%"></i></div></div>
+            <span class="t">21:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="day-end rv">זה מה שאני רוצה שיקרה לכם מחר. <span class="soft">ואני אראה לכם בדיוק איך.</span></p>
+  </div>
+</section>
+
 <!-- ============ BENEFITS ============ -->
 <section class="sec ben" id="ben">
   <div class="wrap">
@@ -841,91 +908,60 @@ html,body{overflow-x:clip}
       </div>
     </div>
 
-    <div class="ben-foot rv">
-      <p><span class="booklets-sm" aria-hidden="true"><img src="assets/booklet-business.jpg" width="909" height="1287" alt="" loading="lazy"><img src="assets/booklet-main.jpg" width="909" height="1287" alt="" loading="lazy"></span><span>ובחוברת שמגיעה עם הקורס יש <strong>עוד 113 רעיונות, לפי סוג העסק.</strong> ממאפייה ועד מטפלת רגשית.</span></p>
-      <a class="btn cta-main" href="https://pay.grow.link/OTI0NTQ~ec0d8dd205f97a241326d760ecd9f487-NDEyNDE3Mw">נעם, אני רוצה את הבוקר הזה</a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ OFFICE ============ -->
-<section class="sec dark office gridbg" id="office">
-  <div class="glow a" aria-hidden="true"></div>
-  <div class="wrap" style="position:relative">
-    <div class="rv office-head">
-      <div class="eyebrow">מה זה אומר בפועל</div>
-      <h2 class="h2">יום רגיל במשרד.<b>בלי לסחוב הכל בראש.</b></h2>
-      <p class="lead">דברים שאפשר להעביר אליו כבר בשבוע הראשון.</p>
-    </div>
-    <div class="ogrid">
-        <article class="oc big rv "><span class="oc-ic"><svg class="ico"><use href="#i-envelope-simple-open"/></svg></span><div><h4>מייל מלקוח ששואל על מחיר</h4><p>טיוטת תשובה בסגנון שלכם כבר מחכה. אתם רק מאשרים ושולחים.</p></div></article>
-        <article class="oc  rv d1"><span class="oc-ic"><svg class="ico"><use href="#i-handshake"/></svg></span><div><h4>הצעות מחיר שלא חזרו</h4><p>כל יום ראשון: רשימה, ותזכורת נעימה לכל לקוח. לאישור שלכם.</p></div></article>
-        <article class="oc  rv "><span class="oc-ic"><svg class="ico"><use href="#i-magnifying-glass"/></svg></span><div><h4>"מי עוד לא קיבל תשובה?"</h4><p>שאלה אחת, ומקבלים רשימה עם טיוטה לכל אחד.</p></div></article>
-        <article class="oc  rv d1"><span class="oc-ic"><svg class="ico"><use href="#i-folders"/></svg></span><div><h4>קבלות לרואה החשבון</h4><p>כל חשבונית שנכנסת למייל עוברת לתיקייה מסודרת.</p></div></article>
-        <article class="oc  rv d2"><span class="oc-ic"><svg class="ico"><use href="#i-scales"/></svg></span><div><h4>שלוש הצעות מספקים</h4><p>טבלה אחת, המחירים אחד ליד השני.</p></div></article>
-        <article class="oc  rv "><span class="oc-ic"><svg class="ico"><use href="#i-file-text"/></svg></span><div><h4>לפני פגישה</h4><p>סיכום של כל מה שהיה ביניכם במייל, ומה עוד פתוח.</p></div></article>
-        <article class="oc  rv d1"><span class="oc-ic"><svg class="ico"><use href="#i-calendar-check"/></svg></span><div><h4>"תקבע לי עם יוסי ביום שלישי בעשר"</h4><p>נכנס ליומן, עם תזכורת יום לפני.</p></div></article>
-        <article class="oc  rv d2"><span class="oc-ic"><svg class="ico"><use href="#i-bell-ringing"/></svg></span><div><h4>מה שתמיד נופל</h4><p>מע"מ, מקדמות, תשלום לספק, חידוש הביטוח של העסק.</p></div></article>
-        <article class="oc big rv "><span class="oc-ic"><svg class="ico"><use href="#i-coins"/></svg></span><div><h4>סגירת חודש בהודעה אחת</h4><p>בראשון לחודש: מה נכנס, מי עוד לא שילם, ומה פתוח.</p></div></article>
-        <article class="oc  rv d1"><span class="oc-ic"><svg class="ico"><use href="#i-chat-circle-dots"/></svg></span><div><h4>אותה שאלה בפעם החמישית</h4><p>תשובה מנומסת וברורה, מוכנה לשליחה.</p></div></article>
-    </div>
-
-    <div class="home-box rv">
-      <h3>ובבית?</h3>
-      <ul class="home-list">
-          <li class="rv d1"><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>החבילה מחו"ל</b> "נחתה בארץ", ברגע שזה קורה.</span></li>
-          <li class="rv"><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>ירידת מחיר</b> המקרר שחיכיתם לו ירד? מקבלים הודעה.</span></li>
-          <li class="rv d1"><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>צ'ק-אין לטיסה</b> עושה, ושולח לכם את הכרטיסים.</span></li>
-          <li class="rv"><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>החוגים של הילדים</b> תזכורת לתשלום, לטופס, להסעה.</span></li>
-      </ul>
-    </div>
+    <div class="ben-foot rv"><a class="btn cta-main" href="https://pay.grow.link/OTI0NTQ~ec0d8dd205f97a241326d760ecd9f487-NDEyNDE3Mw">נעם, אני רוצה את הבוקר הזה</a></div>
 
     <div class="access rv">
       <span class="acc-ic"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></span>
       <div>
         <h3>רגע, ואיך נכנסים אליו?</h3>
-        <p>נכנסים לאינסטינקט רק בהזמנה, ויש רשימת המתנה ארוכה (לפי דיווחים, עשרות אלפי אנשים מחכים בתור).</p>
-        <p>מי שמצטרף לקורס מקבל ממני <strong>קיצור דרך</strong>: מסמך קישורי הזמנה שאני מעדכן כל הזמן.</p>
+        <p>נכנסים לאינסטינקט רק בהזמנה, ויש רשימת המתנה (לפי דיווחים, עשרות אלפי אנשים מחכים בתור).</p>
+        <p>בשיעור ההרשמה אני מראה איך עושים את זה, ויש שם גם מסמך עם קישורי הזמנה. ההזמנות הן של אינסטינקט, ואני לא מוכר אותן. רק עוזר לכם למצוא את הדלת.</p>
       </div>
     </div>
-    <p class="facts-line rv">ולמי שתוהה: החברה שמאחוריו גייסה מיליארד דולר (לפי מגזין פורצ'ן), וכרגע הוא בחינם. ובעברית? <strong>נכון להיום אין עליו אף קורס. זה הראשון.</strong></p>
+    <p class="facts-line rv">ולמי שתוהה: החברה שמאחוריו גייסה מיליארד דולר (לפי מגזין פורצ'ן), וכרגע הוא בחינם.</p>
   </div>
 </section>
-
 
 <!-- ============ STACK ============ -->
 <section class="sec stack-sec" id="stack">
   <div class="wrap">
     <div class="rv" style="max-width:860px;margin-inline:auto">
-      <h2 class="h2">מה בדיוק מקבלים</h2>
+      <h2 class="h2">למה דווקא הקורס הזה?</h2>
+      <p class="lead">כי ללמוד את הכלי זה רק חצי. החצי השני הוא לדעת מה לבקש ממנו, אצלכם, בעסק שלכם ובבית שלכם. אז הנה מה שמקבלים:</p>
     </div>
     <ol class="stack">
-      <li><span class="st-ic"><svg class="ico"><use href="#i-play"/></svg><span class="n">01</span></span><h4>6 שיעורים קצרים, פחות משעה בסך הכל</h4><p>בלי חפירות. "עוד פחות מרבע שעה יש לכם עוזר אישי שעובד".</p></li>
-      <li><span class="st-ic"><svg class="ico"><use href="#i-device-mobile"/></svg><span class="n">02</span></span><h4>הרשמה צעד אחרי צעד מהטלפון</h4><p>אני נרשם מולכם ומראה על מה ללחוץ. גם המסכים באנגלית, בלי להבין מילה.</p></li>
-      <li><span class="st-ic"><svg class="ico"><use href="#i-clipboard-text"/></svg><span class="n">03</span></span><h4>הכללים הקבועים, להעתיק ולהדביק</h4><p>עברית תמיד. מגדירים לו שלא יוציא שקל בלי 'כן' שלכם, טיוטה לפני כל מייל שיוצא, ולא עושה כלום בשבת ובחג.</p></li>
-      <li class="hl"><span class="st-ic"><svg class="ico"><use href="#i-microphone"/></svg><span class="n">04</span></span><h4>הראיון</h4><p>הוא שואל אתכם שאלות 5-10 דקות, ובסוף אומר לבד 10 דברים שהוא יכול לקחת מכם.</p></li>
-      <li><span class="st-ic"><svg class="ico"><use href="#i-shield-check"/></svg><span class="n">05</span></span><h4>שיעור הסכנות, בלי פאניקה</h4><p>ממה להיזהר, ואיך לבנות איתו אמון לאט.</p></li>
-      <li class="booklets"><span class="st-ic"><svg class="ico"><use href="#i-book-open-text"/></svg><span class="n">06</span></span><h4>שתי חוברות עם הודעות מוכנות להעתקה</h4><div><p>החוברת הראשית (32 עמודים) + "אינסטינקט לפי סוג העסק" (38 עמודים, 17 ענפים, 113 רעיונות).</p><div class="book-pair"><img src="assets/booklet-main.jpg" width="909" height="1287" alt="שער החוברת הראשית" loading="lazy"><img src="assets/booklet-business.jpg" width="909" height="1287" alt="שער החוברת אינסטינקט לפי סוג העסק" loading="lazy"></div></div></li>
-      <li class="hl"><span class="st-ic"><svg class="ico"><use href="#i-lifebuoy"/></svg><span class="n">07</span></span><h4>עזרה להיכנס</h4><p>מסמך קישורי הזמנה שאני מעדכן כל הזמן.</p></li>
+      <li class="hl star"><span class="st-ic"><img src="house/w/home-t.webp" width="220" height="185" alt="" loading="lazy"></span><h4>בית הרעיונות</h4><p>כותבים במה אתם עוסקים, והבית משתנה ונותן לכם רעיונות מוכנים. 340 מקצועות, יותר מ-1,800 רעיונות, וכל רעיון עם הסבר צעד אחרי צעד.</p></li>
+      <li><span class="st-ic"><svg class="ico"><use href="#i-play"/></svg></span><h4>6 שיעורים קצרים, פחות משעה בסך הכל</h4><p>בלי חפירות. "עוד פחות מרבע שעה יש לכם עוזר אישי שעובד".</p></li>
+      <li><span class="st-ic"><svg class="ico"><use href="#i-device-mobile"/></svg></span><h4>הרשמה צעד אחרי צעד מהטלפון</h4><p>אני נרשם מולכם ומראה על מה ללחוץ. גם המסכים באנגלית, בלי להבין מילה.</p></li>
+      <li><span class="st-ic"><svg class="ico"><use href="#i-clipboard-text"/></svg></span><h4>הכללים הקבועים, להעתיק ולהדביק</h4><p>עברית תמיד. מגדירים לו שלא יוציא שקל בלי 'כן' שלכם, טיוטה לפני כל מייל שיוצא, ולא עושה כלום בשבת ובחג.</p></li>
+      <li class="hl"><span class="st-ic"><svg class="ico"><use href="#i-microphone"/></svg></span><h4>הראיון</h4><p>הוא שואל אתכם שאלות 5-10 דקות, ובסוף אומר לבד 10 דברים שהוא יכול לקחת מכם.</p></li>
+      <li><span class="st-ic"><svg class="ico"><use href="#i-shield-check"/></svg></span><h4>שיעור הסכנות, בלי פאניקה</h4><p>ממה להיזהר, ואיך לבנות איתו אמון לאט.</p></li>
+      <li class="booklets"><span class="st-ic"><svg class="ico"><use href="#i-book-open-text"/></svg></span><h4>שתי חוברות עם הודעות מוכנות להעתקה</h4><div><p>החוברת הראשית (32 עמודים) + "אינסטינקט לפי סוג העסק" (38 עמודים, 17 ענפים).</p><div class="book-pair"><img src="assets/booklet-main.jpg" width="909" height="1287" alt="שער החוברת הראשית" loading="lazy"></div></div></li>
     </ol>
     <div class="stack-line" aria-hidden="true"></div>
   </div>
 </section>
 
 <!-- ============ PRICE ============ -->
-<section class="dark price-sec gridbg" id="price">
+<section class="dark price-sec" id="price">
   <div class="glow c" aria-hidden="true"></div>
   <div class="wrap">
     <div class="rv">
       <p class="price-q">אוקיי, נשמע טוב. כמה זה עולה?</p>
-      <p class="price-label">מחיר מיוחד לצופי הסטטוס</p>
-      <p class="price-was" aria-label="המחיר הרגיל 197 שקלים"><span>197</span><span class="cur">₪</span></p>
-      <div class="price" aria-label="147 שקלים"><span class="num">147</span><span class="cur">₪</span></div>
+      <p class="price-label if-launch">מחיר השקה</p>
+      <p class="price-was if-launch"><span class="sr">במקום </span><span data-price="regular"></span><span class="cur">₪</span></p>
+      <div class="price"><span class="num" data-price="now"></span><span class="cur">₪</span></div>
+      <noscript><p>המחיר המעודכן מופיע בעמוד התשלום.</p></noscript>
       <p class="price-sub">תשלום אחד. גישה לכל החיים.</p>
-      <p class="price-par">(197 ₪ זה המחיר הרגיל. לצופי הסטטוס, 147 ₪. ואם הוא יחסוך לכם שעה אחת בשבוע, הוא החזיר את עצמו כבר בחודש הראשון.)</p>
+      <div class="until if-launch" id="until">
+        <p>מחיר ההשקה עד <span id="untilDate"></span></p>
+        <div class="clock" id="clockBox" role="timer" aria-label="הזמן שנשאר למחיר ההשקה"><span><b id="cH">00</b>שעות</span><span><b id="cM">00</b>דקות</span><span><b id="cS">00</b>שניות</span></div>
+        <p>אחרי זה חוזרים למחיר הרגיל, <span data-price="regular"></span> ₪.</p>
+      </div>
+      <p class="price-par">(ואם הוא יחסוך לכם שעה אחת בשבוע, הוא החזיר את עצמו כבר בחודש הראשון.)</p>
     </div>
     <div class="cta-block rv d1">
-      <a class="btn cta-main" href="https://pay.grow.link/OTI0NTQ~ec0d8dd205f97a241326d760ecd9f487-NDEyNDE3Mw">נעם, אני בפנים<span class="bp"><span>147</span><span>₪</span></span></a>
+      <a class="btn cta-main" href="https://pay.grow.link/OTI0NTQ~ec0d8dd205f97a241326d760ecd9f487-NDEyNDE3Mw">נעם, אני בפנים<span class="bp"><span data-price="now"></span><span>₪</span></span></a>
       <p class="secure"><svg class="ico" aria-hidden="true"><use href="#i-shield-check"/></svg>תשלום מאובטח · הגישה נשלחת למייל מיד אחרי התשלום</p>
       </div>
     <div class="assure rv">
@@ -934,6 +970,7 @@ html,body{overflow-x:clip}
         <ul>
           <li>זה לא קורס של החברה. אני משתמש ומלמד, אין לי קשר אליהם.</li>
           <li>הוא לא מתקשר בטלפון בארץ (עדיין).</li>
+          <li>אני לא יכול להבטיח שהוא יישאר בוואטסאפ לתמיד. זה תלוי בהם ולא בי. יש לו גם אפליקציה וטלגרם.</li>
           <li>הוא לא קוסם. לפעמים הוא טועה, ובגלל זה מלמדים לבנות אמון בהדרגה.</li>
         </ul>
       </div>
@@ -954,7 +991,7 @@ html,body{overflow-x:clip}
         <p>והמטרה שלי פשוטה: להנגיש את העולם המטורף הזה לכל מי שרוצה, בגובה העיניים. ככה שתחסכו זמן וכסף.</p>
       </div>
     </div>
-    <h3 class="proof-label rv"><svg class="ico" aria-hidden="true"><use href="#i-chat-circle-dots"/></svg>הקורס חדש לגמרי, אז בינתיים, ככה מגיבים על הסטטוסים שלי</h3>
+    <h3 class="proof-label rv"><svg class="ico" aria-hidden="true"><use href="#i-chat-circle-dots"/></svg>ככה מגיבים על הסטטוסים שלי</h3>
     <div class="proofs">
       <figure class="rv"><img src="assets/proof-content-1.jpg" width="930" height="550" alt="תגובה בוואטסאפ על סטטוס של נעם: אתה ממש תותח, אני לגמרי ממשיך לצפות" loading="lazy"></figure>
       <figure class="rv d1"><img src="assets/proof-content-4.jpg" width="1272" height="518" alt="תגובה בוואטסאפ על סטטוס של נעם: אתה הכי ברור ורהוט בעולם, מדבר וכותב קצר ולעניין" loading="lazy"></figure>
@@ -964,7 +1001,7 @@ html,body{overflow-x:clip}
 </section>
 
 <!-- ============ FIT ============ -->
-<section class="sec dark fit gridbg" id="fit">
+<section class="sec dark fit" id="fit">
   <div class="glow a" aria-hidden="true"></div>
   <div class="wrap" style="position:relative">
     <div class="rv">
@@ -999,11 +1036,11 @@ html,body{overflow-x:clip}
       <h2 class="h2">שאלות שאנשים שואלים אותי בפרטי</h2>
     </div>
     <div class="faq-list">
-      <details open class="rv"><summary>אני ממש לא טכנולוגי. זה בשבילי?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>יודעים לשלוח הודעה בוואטסאפ? אתם מסודרים. אין מה להתקין, ואפשר פשוט להקליט לו בעברית, כמו לחבר.</p></div></details>
+      <details open class="rv"><summary>אני ממש לא טכנולוגי. זה בשבילי?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>יודעים לשלוח הודעה בוואטסאפ? אתם מסודרים. לא חייבים להתקין כלום, ואפשר פשוט להקליט לו בעברית, כמו לחבר.</p></div></details>
       <details class="rv"><summary>זה באנגלית?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>מדברים איתו בעברית, והוא עונה בעברית (גם בהקלטה). ההודעות הראשונות בהרשמה באנגלית, ובשיעור אני מראה בדיוק על מה ללחוץ.</p></div></details>
       <details class="rv"><summary>זה מסוכן? הוא יקרא לי את המיילים?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>יש על זה שיעור שלם, בלי להפחיד. אתם מחליטים כמה גישה לתת, ואפשר להתחיל רק עם יומן ותזכורות. ובכללים הקבועים מגדירים לו שלא יוציא שקל ולא ישלח כלום בלי אישור שלכם.</p></div></details>
       <details class="rv"><summary>צריך ג'ימייל?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>כדי שיעבוד עם המיילים והיומן, כן. אין? פותחים אחד בחמש דקות. ואפילו כדאי לפתוח לו מייל נפרד בהתחלה.</p></div></details>
-      <details class="rv"><summary>אני לא בעל עסק. זה רלוונטי?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>לגמרי. הרבה מהדוגמאות הן על הבית: תור לרופא, טפסים, משלוחים, צ'ק-אין לטיסה, תזכורות.</p></div></details>
+      <details class="rv"><summary>אני לא בעל עסק. זה רלוונטי?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>לגמרי. בבית הרעיונות יש חלק שלם למי שאין לו עסק: לבית, לעבודה וללימודים.</p></div></details>
       <details class="rv"><summary>כמה זמן זה לוקח, ומתי מקבלים?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>השיעורים יחד פחות משעה, ואחרי רבע שעה כבר יש לכם עוזר שעובד. את הגישה מקבלים למייל מיד אחרי התשלום, ולתמיד.</p></div></details>
       <p class="faq-more rv"><span>יש לכם שאלה לפני שאתם קונים? <a href="https://wa.me/972552712920?text=%D7%94%D7%99%D7%99%20%D7%A0%D7%A2%D7%9D%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%A7%D7%95%D7%A8%D7%A1%20%D7%A9%D7%9C%20%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%99%D7%A0%D7%A7%D7%98" target="_blank" rel="noopener">שלחו לי הודעה</a>.</span></p>
     </div>
@@ -1011,7 +1048,7 @@ html,body{overflow-x:clip}
 </section>
 
 <!-- ============ CLOSE ============ -->
-<section class="dark close gridbg" id="close">
+<section class="dark close" id="close">
   <div class="glow c" aria-hidden="true"></div>
   <div class="wrap">
     <h2 class="h2 rv">אז מה עכשיו?</h2>
@@ -1026,9 +1063,9 @@ html,body{overflow-x:clip}
       <svg viewBox="0 0 150 22" aria-hidden="true"><path d="M4 14 C 30 4, 60 20, 86 10 S 130 6, 146 12"/></svg>
     </div>
     <div class="cta-block rv">
-      <a class="btn cta-main" href="https://pay.grow.link/OTI0NTQ~ec0d8dd205f97a241326d760ecd9f487-NDEyNDE3Mw">נעם, אני רוצה עוזר אישי<span class="bp"><span>147</span><span>₪</span></span></a>
+      <a class="btn cta-main" href="https://pay.grow.link/OTI0NTQ~ec0d8dd205f97a241326d760ecd9f487-NDEyNDE3Mw">נעם, אני רוצה עוזר אישי<span class="bp"><span data-price="now"></span><span>₪</span></span></a>
     </div>
-    <div class="ps rv"><b>נ.ב.</b><p>אם קפצתם ישר לסוף: 6 שיעורים קצרים, שתי חוברות (אחת עם 113 רעיונות לפי סוג העסק), ועזרה להיכנס. לצופי הסטטוס 147 ₪ (במקום 197 ₪), פעם אחת, לכל החיים.</p><p class="ps2">כרגע אינסטינקט חינם, ואני לא יודע כמה זמן זה יישאר ככה.</p></div>
+    <div class="ps rv"><b>נ.ב.</b><p>אם קפצתם ישר לסוף: 6 שיעורים קצרים, בית הרעיונות עם יותר מ-1,800 רעיונות ל-340 מקצועות, ושתי חוברות. <span data-price="now"></span> ₪<span class="if-launch"> במקום <span data-price="regular"></span> ₪ (מחיר השקה)</span>, פעם אחת, לכל החיים.</p><p class="ps2">כרגע אינסטינקט חינם, ואני לא יודע כמה זמן זה יישאר ככה.</p></div>
   </div>
 </section>
 </main>
@@ -1070,6 +1107,26 @@ html,body{overflow-x:clip}
   var revealables=d.querySelectorAll('.rv,.stack li,.stack-line,.sign');
   if(io&&!RM){revealables.forEach(function(el){io.observe(el)})}
   else{revealables.forEach(function(el){el.classList.add('in')})}
+
+  /* מחיר וספירה לאחור. הרגע קבוע לכולם, וכשהוא מגיע הדף עובר לבד למחיר הרגיל */
+  (function(){
+    var P=window.PRICE, two=function(n){return (n<10?'0':'')+n}, E=function(i){return d.getElementById(i)}, t=0;
+    function tick(){
+      clearTimeout(t);
+      if(!P.on()){P.paint();return}
+      var s=Math.ceil((P.end-Date.now())/1000);
+      E('cH').textContent=two(Math.floor(s/3600));E('cM').textContent=two(Math.floor(s/60)%60);E('cS').textContent=two(s%60);
+      t=setTimeout(tick,(P.end-Date.now())%1000+5);
+    }
+    P.paint();
+    if(!P.on())return;
+    var z={timeZone:'Asia/Jerusalem'}, e=new Date(P.end), f=function(o){return e.toLocaleString('he-IL',Object.assign(o,z))};
+    E('untilDate').textContent=f({weekday:'long'})+', '+f({day:'numeric',month:'numeric'})+', בשעה '+f({hour:'2-digit',minute:'2-digit',hour12:false});
+    if(P.demo){var n=d.createElement('div');n.className='demo-note';n.textContent='תצוגה לדוגמה של מצב ההשקה. זה לא תאריך אמיתי.';d.body.appendChild(n)}
+    tick();
+    d.addEventListener('visibilitychange',function(){if(!d.hidden)tick()});
+    window.addEventListener('pageshow',tick);
+  })();
 
   /* hero chat choreography */
   var chat=d.getElementById('chat'), typing=d.getElementById('typing'), clock=d.getElementById('clock'), status=d.getElementById('status');
@@ -1161,6 +1218,66 @@ html,body{overflow-x:clip}
   var duel=d.getElementById('duel');
   once(duel,function(still){duel.classList.add(still?'no-anim':'drawn');if(still)duel.classList.add('drawn')},.45);
 
+  /* ---------- בית הרעיונות ----------
+     רק מה שמוצג כאן נמצא בדף. שאר הרעיונות נמצאים בקורס עצמו.
+     w = העולם, p = שני החפצים, s = השלט, l = השורה הקטנה, h = הרעיון, t = מה יוצא לכם */
+  var IDEAS=[
+    {w:'cafe',p:['pot','van'],s:'קייטרינג',l:'רעיון לקייטרינג',h:'חישוב עלות מנה',t:'כמה עולה להכין כל מנה, וכמה נשאר אחריה.'},
+    {w:'stage',p:['camera','ladder'],s:'צלם',l:'רעיון לצלם',h:'תזכורות למשפחות קודמות',t:'חלאקה, בר מצווה או שנה לחתונה, ונזכרים בזמן.'},
+    {w:'clinic',p:['bed','computer'],s:'קליניקה',l:'רעיון לקליניקה',h:'מציאת שעות פנויות',t:'שואלים "מתי יש מקום?" ומקבלים שתי הצעות מוכנות.'},
+    {w:'build',p:['ladder','window'],s:'שיפוצים',l:'רעיון לשיפוצים',h:'הצעת מחיר מהקלטה',t:'מקליטים מה ראיתם אצל הלקוח, ומקבלים הצעה מסודרת.'},
+    {w:'class',p:['books','computer'],s:'מורה',l:'רעיון למורה',h:'סיכום אחרי כל מפגש',t:'מקליטים דקה, ומקבלים דף סיכום לשליחה הביתה.'},
+    {w:'home',p:[],s:'הבית שלנו',l:'רעיון לבית',h:'הודעות מהמוסדות',t:'מה כל ילד צריך להביא, ומתי, בהודעה אחת.'}
+  ];
+  (function(){
+    var stage=d.getElementById('iStage'), el=d.getElementById('i3d'), still=d.getElementById('iStill'), card=d.getElementById('iIdea'), box=card.firstElementChild;
+    var chips=[].slice.call(d.getElementById('iChips').children), cur=0, H=null, live=false, seen=false, auto=!RM, left=IDEAS.length*2, tok=0, timer=0;
+    var net=navigator.connection||{}, light=RM||net.saveData||/2g/.test(net.effectiveType||'');   // תמונות במקום תלת ממד
+    function q(i){var x=IDEAS[i];return {world:x.w,props:x.p,sign:x.s}}
+    function say(i,my){
+      card.classList.add('swap');
+      setTimeout(function(){if(my!==tok)return;var x=IDEAS[i];box.children[0].textContent=x.l;box.children[1].textContent=x.h;box.children[2].textContent=x.t;card.classList.remove('swap')},260);
+    }
+    function photo(i,my){
+      return new Promise(function(ok){
+        var n=new Image();n.alt='';n.width=800;n.height=672;n.className='out';
+        n.onload=function(){if(my===tok){[].forEach.call(still.children,function(o){o.classList.add('out');setTimeout(function(){o.remove()},400)});still.appendChild(n);n.offsetWidth;n.classList.remove('out')}ok()};
+        n.onerror=ok;n.src='house/w/'+IDEAS[i].w+'-s.webp';
+      });
+    }
+    function next(ms){clearTimeout(timer);if(!auto||left<=0)return;timer=setTimeout(function(){if(!seen||d.hidden)return next(700);left--;go((cur+1)%IDEAS.length)},ms)}
+    function go(i){
+      var my=++tok;cur=i;clearTimeout(timer);
+      chips.forEach(function(c,k){c.setAttribute('aria-pressed',k===i?'true':'false')});
+      say(i,my);
+      (live?H.become(q(i)):photo(i,my)).then(function(){if(my!==tok)return;if(live&&auto)H.preload(IDEAS[(i+1)%IDEAS.length].w);next(2800)});
+    }
+    chips.forEach(function(c,i){c.addEventListener('click',function(){auto=false;card.setAttribute('aria-live','polite');if(i!==cur)go(i)})});
+    function file(tag,o){return new Promise(function(ok,no){var e=d.createElement(tag);for(var k in o)e[k]=o[k];e.onload=ok;e.onerror=no;d.head.appendChild(e)})}
+    function open3d(){
+      Promise.all([file('link',{rel:'stylesheet',href:'house/house.css'}),file('script',{src:'house/house.js'}),d.fonts&&d.fonts.load?d.fonts.load('800 90px Rubik','א'):0]).then(function(){
+        H=window.HOUSE.mount(el,{start:false,labels:false});
+        if(H.el.classList.contains('nogl')){H.destroy();return next(2600)}
+        var at=cur;
+        H.become(q(at)).then(function(){setTimeout(function(){
+          live=true;stage.classList.add('live');
+          if(cur!==at)go(cur);else{H.preload(IDEAS[(cur+1)%IDEAS.length].w);next(1500)}
+        },350)});
+      }).catch(function(){next(2600)});
+    }
+    if(!('IntersectionObserver' in window))return;
+    new IntersectionObserver(function(es){seen=es[es.length-1].isIntersecting},{threshold:.35}).observe(stage);
+    var near=new IntersectionObserver(function(es){if(!es[es.length-1].isIntersecting)return;near.disconnect();if(light)next(2600);else open3d()},{rootMargin:'500px 0px'});
+    near.observe(stage);
+
+    /* ההצצה במסך הראשון: תמונות קטנות בלבד, ורק אחרי שהדף נטען */
+    var im=d.getElementById('pkIm'), wd=d.getElementById('pkW'), P=[['cafe','קייטרינג'],['clinic','קליניקה'],['class','מורים'],['home','בית']], k=0;
+    if(!RM&&!net.saveData)window.addEventListener('load',function(){setTimeout(function(){
+      P.slice(1).forEach(function(p){var n=new Image();n.alt='';n.width=220;n.height=185;n.src='house/w/'+p[0]+'-t.webp';im.appendChild(n)});
+      setInterval(function(){if(d.hidden||window.scrollY>innerHeight)return;var n=(k+1)%P.length;if(!im.children[n].complete)return;im.children[k].classList.remove('on');im.children[n].classList.add('on');wd.textContent=P[n][1];k=n},2400);
+    },1200)});
+  })();
+
   /* floating CTA */
   var fl=d.getElementById('float'), hero=d.getElementById('heroCta');
   var ctas=[].slice.call(d.querySelectorAll('.cta-main')), vis=new Set(), past=false;
@@ -1170,7 +1287,7 @@ html,body{overflow-x:clip}
       if(e.isIntersecting)vis.add(e.target);else vis.delete(e.target);
       if(e.target===hero)past=!e.isIntersecting&&e.boundingClientRect.top<0;
     });upd()},{threshold:0});
-    ctas.forEach(function(c){co.observe(c)});
+    ctas.concat([d.getElementById('iStage'),d.getElementById('iChips')]).forEach(function(c){co.observe(c)});
   }
 })();
 </script>
